@@ -9,11 +9,14 @@ Versions 0.8.x:
 * Undo/redo support
 * Video export from session recording
 
-Version 0.9.x:
-* ???
+Versions 0.9.x:
+* Polish and stability
+* Translations
 
 Version 1.0.0:
-* Polish and stability
+* Stable version with ports for Windows and OSX
 
 ## Ideas for post 1.0 features
 * New paint engine (GEGL? OpenGL based painting?)
+* Encrypted connections using SSL
+
