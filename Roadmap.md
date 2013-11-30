@@ -1,6 +1,6 @@
 Versions 0.7.x:
-* Layer and OpenRaster support (already working!)
-* Layer blending modes
+* Layer and OpenRaster support (released: 0.7.0)
+* Layer blending modes (already working!)
 * Indirect drawing
 * Copy&paste support
 
@@ -19,4 +19,4 @@ Version 1.0.0:
 ## Ideas for post 1.0 features
 * New paint engine (GEGL? OpenGL based painting?)
 * Encrypted connections using SSL
-
+* Multiserver (single server hosting multiple persistent sessions)
