@@ -1,7 +1,7 @@
 Versions 0.7.x:
 * Layer and OpenRaster support (released: 0.7.0)
 * Layer blending modes (already working!)
-* Indirect drawing
+* Indirect drawing (already working!)
 * Copy&paste support
 
 Versions 0.8.x:
