@@ -2,13 +2,13 @@
 
 To host a drawing session, select the *Host* item from the *Session* menu.
 
-[[screenshot_hostdialog.png]]
+[[screenshot_hostdialog.png|align=center]]
 
 The session title and password are optional. The title, if set, is shown in the program title bar during the session. If no password is set, any client may join the session.
 
 By default, DrawPile starts the built-in server for the session with some reasonable default settings. If you want to host the session on a dedicated server, go to the *Advanced* tab.
 
-[[screenshot_hostdialog_advanced.png]]
+[[screenshot_hostdialog_advanced.png|align=center]]
 
 To use a dedicated server, select *Host on a remote server* and enter the address of the server. If the server is not running on the default port, include the port as well. (E.g.: 192.168.1.10<b>:4567</b>)
 
@@ -38,7 +38,7 @@ Solutions 1 and 2 are not often possible or practical, so that leaves port forwa
 
 ## Joining a drawing session
 
-[[screenshot_joindialog.png]]
+[[screenshot_joindialog.png|align=right|float]]
 
 To join a session, select the *Join* item from the *Session* menu.
 
