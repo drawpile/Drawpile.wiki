@@ -16,7 +16,11 @@ Versions 0.9.x:
 Version 1.0.0:
 * Stable version with ports for Windows and OSX
 
-## Ideas for post 1.0 features
+## Feature brainstorming
+
+Ideas for future features. Feel free to add your own here!
+
 * New paint engine (GEGL? OpenGL based painting?)
 * Encrypted connections using SSL
 * Multiserver (single server hosting multiple persistent sessions)
+* Show remote user cursor positions
