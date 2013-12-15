@@ -2,11 +2,11 @@ Versions 0.7.x:
 * Layer and OpenRaster support (released: 0.7.0)
 * Layer blending modes (released: 0.7.1)
 * Indirect drawing (released: 0.7.1)
-* Copy&paste support (already working!)
+* Copy&paste support (released: 0.7.2)
 
 Versions 0.8.x:
+* Undo/redo support (work in progress)
 * Session recording
-* Undo/redo support
 * Video export from session recording
 
 Versions 0.9.x:
