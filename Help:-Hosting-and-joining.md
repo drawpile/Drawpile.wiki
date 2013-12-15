@@ -36,6 +36,12 @@ Solutions 1 and 2 are not often possible or practical, so that leaves port forwa
 2. Go to the "forwarding" or "virtual servers" page
 3. Create a new forwarding entry: port 27750, TCP protocol and the IP address of your computer. (It helps to assign a static IP to your computer, so you don't need to change the forwarding entry later)
 
+When hosting from behind a NAT, the address in the status bar is your private network address. For people from the outside Internet to join your session, you need to give out your public IP address. DrawPile 0.7.2 can look up your externally visible IP address automatically using ipecho.net service.
+
+[[screenshot_netstatus_ctxmenu.png]]
+
+Right click on the address and select "Get externally visible IP address" to replace the internal address with the public one.
+
 ## Joining a drawing session
 
 [[screenshot_joindialog.png|align=right|float]]
