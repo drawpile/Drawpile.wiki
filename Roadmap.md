@@ -37,3 +37,4 @@ Ideas for future features. Feel free to add your own here!
 * New paint engine (GEGL? OpenGL based painting?)
 * Encrypted connections using TLS
 * Multiserver (single server hosting multiple persistent sessions)
+* Chat widget themes
