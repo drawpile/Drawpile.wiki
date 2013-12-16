@@ -16,11 +16,24 @@ Versions 0.9.x:
 Version 1.0.0:
 * Stable version with ports for Windows and OSX
 
+## Unsorted TODO list
+
+Miscellaneous features that will be implemented before 1.0.0 release.
+
+* Better subpixel brush rendering (currently small brushes look ugly)
+* "Paste from file" action
+* "Remove empty annotations" action
+* Use QKeySequenceEdit for shortcut editing (if Qt 5.2 is available)
+* Serverside session history limit (adjustable): snapshot generation needs more testing!
+* UI for granting operator privileges to users
+* Network traffic rate limiting: transmit messages in batches and wait for confirmation rather than stuffing the output buffers
+* Local locking of hidden layers
+* Show remote user cursor positions
+
 ## Feature brainstorming
 
 Ideas for future features. Feel free to add your own here!
 
 * New paint engine (GEGL? OpenGL based painting?)
-* Encrypted connections using SSL
+* Encrypted connections using TLS
 * Multiserver (single server hosting multiple persistent sessions)
-* Show remote user cursor positions
