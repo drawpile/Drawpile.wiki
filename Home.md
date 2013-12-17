@@ -7,3 +7,4 @@ For more detailed information about DrawPile's architecture and network protocol
 Tutorials:
 
 * [Hosting and joining](https://github.com/callaa/Drawpile/wiki/Help:-Hosting-and-joining)
+* [Locks](https://github.com/callaa/Drawpile/wiki/Help:-Locks)
