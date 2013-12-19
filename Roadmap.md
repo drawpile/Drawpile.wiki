@@ -26,7 +26,6 @@ Miscellaneous features that will be implemented before 1.0.0 release.
 * <del>Use QKeySequenceEdit for shortcut editing (if Qt 5.2 is available)</del>
 * Serverside session history limit (adjustable): snapshot generation needs more testing!
 * UI for granting operator privileges to users
-* Network traffic rate limiting: transmit messages in batches and wait for confirmation rather than stuffing the output buffers
 * Local locking of hidden layers
 * Show remote user cursor positions
 
