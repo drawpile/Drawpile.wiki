@@ -5,7 +5,7 @@ Versions 0.7.x:
 * Copy&paste support (released: 0.7.2)
 
 Versions 0.8.x:
-* Undo/redo support (already working!)
+* Undo/redo support (released: 0.8.0)
 * Session recording
 * Video export from session recording
 
@@ -28,6 +28,8 @@ Miscellaneous features that will be implemented before 1.0.0 release.
 * UI for granting operator privileges to users
 * Local locking of hidden layers
 * Show remote user cursor positions
+* Send streampos message every time there is enough data in the queue to warrant it
+* Canvas resizing
 
 ## Feature brainstorming
 
