@@ -22,11 +22,11 @@ Miscellaneous features that will be implemented before 1.0.0 release.
 
 * Better subpixel brush rendering (currently small brushes look ugly)
 * <del>"Paste from file" action</del>
-* "Remove empty annotations" action
+* <del>"Remove empty annotations" action</del>
 * <del>Use QKeySequenceEdit for shortcut editing (if Qt 5.2 is available)</del>
 * Serverside session history limit (adjustable): snapshot generation needs more testing!
 * UI for granting operator privileges to users
-* Local locking of hidden layers
+* <del>Local locking of hidden layers</del>
 * Show remote user cursor positions
 * Send streampos message every time there is enough data in the queue to warrant it
 * Canvas resizing
