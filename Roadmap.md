@@ -29,7 +29,7 @@ Miscellaneous features that will be implemented before 1.0.0 release.
 * <del>Local locking of hidden layers</del>
 * Show remote user cursor positions
 * Send streampos message every time there is enough data in the queue to warrant it
-* Canvas resizing
+* <del>Canvas resizing</del>
 
 ## Feature brainstorming
 
