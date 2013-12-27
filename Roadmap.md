@@ -27,7 +27,7 @@ Miscellaneous features that will be implemented before 1.0.0 release.
 * Serverside session history limit (adjustable): snapshot generation needs more testing!
 * <del>UI for granting operator privileges to users</del>
 * <del>Local locking of hidden layers</del>
-* Show remote user cursor positions
+* <del>Show remote user cursor positions</del>
 * Send streampos message every time there is enough data in the queue to warrant it
 * <del>Canvas resizing</del>
 
