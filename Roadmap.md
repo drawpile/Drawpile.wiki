@@ -39,3 +39,4 @@ Ideas for future features. Feel free to add your own here!
 * Encrypted connections using TLS
 * Multiserver (single server hosting multiple persistent sessions)
 * Chat widget themes
+* Stroke smoothing to compensate jittery mouse/tablet input
