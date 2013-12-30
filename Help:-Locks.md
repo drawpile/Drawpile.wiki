@@ -17,4 +17,6 @@ Next we have user locks. A user lock prevents the locked user from drawing, but 
 
 [[screenshot_layerlock.png]]
 
-Layer locks prevent access to specific layers. There are actually two different layer locks: general layer lock and exclusive access control. The general layer is like the session lock: it prevents all users from drawing on the layer. Sometimes, however, you want only certain user(s) to be able to draw on certain layers. This is where the exclusive access control comes in. In the layer lock menu, simply select the users who should be allowed to draw.
+Layer locks prevent access to specific layers. There are actually two different layer locks: general layer lock and exclusive access control. The general layer lock is like the session lock: it prevents all users from drawing on the layer. Sometimes, however, you want only certain user(s) to be able to draw on certain layers. This is where the exclusive access control comes in. In the layer lock menu, simply select the users who should be allowed to draw.
+
+Additionally, the layer controls (add,delete,change opacity, etc.) can be locked for regular users. The control lock is set by default. When the layer control lock is in place, only session operators can modify the layer parameters.
