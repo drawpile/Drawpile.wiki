@@ -6,7 +6,7 @@ Versions 0.7.x:
 
 Versions 0.8.x:
 * Undo/redo support (released: 0.8.0)
-* Session recording
+* Session recording (work in progress)
 * Video export from session recording
 
 Versions 0.9.x:
@@ -40,3 +40,4 @@ Ideas for future features. Feel free to add your own here!
 * Multiserver (single server hosting multiple persistent sessions)
 * Chat widget themes
 * Stroke smoothing to compensate jittery mouse/tablet input
+* Stylus pressure response curve editing
