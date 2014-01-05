@@ -41,3 +41,4 @@ Ideas for future features. Feel free to add your own here!
 * Chat widget themes
 * Stroke smoothing to compensate jittery mouse/tablet input
 * Stylus pressure response curve editing
+* Spectator mode: non-participating clients.
