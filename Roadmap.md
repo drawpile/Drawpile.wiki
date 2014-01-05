@@ -24,7 +24,7 @@ Miscellaneous features that will be implemented before 1.0.0 release.
 * <del>"Paste from file" action</del>
 * <del>"Remove empty annotations" action</del>
 * <del>Use QKeySequenceEdit for shortcut editing (if Qt 5.2 is available)</del>
-* Serverside session history limit (adjustable): snapshot generation needs more testing!
+* <del>Serverside session history limit (adjustable): snapshot generation needs more testing!</del>
 * <del>UI for granting operator privileges to users</del>
 * <del>Local locking of hidden layers</del>
 * <del>Show remote user cursor positions</del>
