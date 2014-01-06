@@ -7,7 +7,7 @@ Versions 0.7.x:
 Versions 0.8.x:
 * Undo/redo support (released: 0.8.0)
 * Session recording (work in progress)
-* Video export from session recording
+* Video export from session recording (work in progress)
 * Stroke smoothing to compensate jittery mouse/tablet input
 * Stylus pressure response curve editing
 
