@@ -8,6 +8,8 @@ Versions 0.8.x:
 * Undo/redo support (released: 0.8.0)
 * Session recording (work in progress)
 * Video export from session recording
+* Stroke smoothing to compensate jittery mouse/tablet input
+* Stylus pressure response curve editing
 
 Versions 0.9.x:
 * Polish and stability
@@ -39,6 +41,4 @@ Ideas for future features. Feel free to add your own here!
 * Encrypted connections using TLS
 * Multiserver (single server hosting multiple persistent sessions)
 * Chat widget themes
-* Stroke smoothing to compensate jittery mouse/tablet input
-* Stylus pressure response curve editing
 * Spectator mode: non-participating clients.
