@@ -6,8 +6,8 @@ Versions 0.7.x:
 
 Versions 0.8.x:
 * Undo/redo support (released: 0.8.0)
-* Session recording (work in progress)
-* Video export from session recording (work in progress)
+* Session recording (released: 0.8.2)
+* Video export from session recording (released: 0.8.2)
 * Stroke smoothing to compensate jittery mouse/tablet input
 * Stylus pressure response curve editing
 
@@ -32,6 +32,7 @@ Miscellaneous features that will be implemented before 1.0.0 release.
 * <del>Show remote user cursor positions</del>
 * Send streampos message every time there is enough data in the queue to warrant it
 * <del>Canvas resizing</del>
+* Ffmpeg (?) integration for direct to video export
 
 ## Feature brainstorming
 
