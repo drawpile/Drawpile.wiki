@@ -32,15 +32,15 @@ Usually, the steps to export a recording are simply:
 
 ### Video encoding tips
 
-Convert image sequence to video using ffmpeg:
+Convert image sequence to a video using [ffmpeg](http://ffmpeg.org/):
 
     $ ffmpeg -f image2 -i video_%05d.png -r 25 output.mpg
 
-Convert image sequence to animated gif using ImageMagic:
+Convert image sequence to an animated gif using [ImageMagick](http://www.imagemagick.org/):
 
     $ convert video_*.png video.gif
-
-[[export_hello.gif]]
+    
+    [[export_hello.gif]]
 
 ## Known shortcomings
 
