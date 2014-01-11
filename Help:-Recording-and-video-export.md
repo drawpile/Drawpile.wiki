@@ -8,7 +8,7 @@ To record a session, select the _Record..._ entry from the _File_ menu. If the w
 
 To play back a recording, open the file as any other image file. A player control dialog will pop up:
 
-(screenshot here)
+[[screenshot_play_recording.png|align=center]]
 
 There are three buttons that control playback: play/pause, step and step stroke. Clicking the play button will toggle automatic playback mode. Step button will play back a single event. Step stroke will quickly skip to the end of the current or next stroke.
 
@@ -39,6 +39,8 @@ Convert image sequence to video using ffmpeg:
 Convert image sequence to animated gif using ImageMagic:
 
     $ convert video_*.png video.gif
+
+[[export_hello.gif]]
 
 ## Known shortcomings
 
