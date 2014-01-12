@@ -33,6 +33,8 @@ Miscellaneous features that will be implemented before 1.0.0 release.
 * Send streampos message every time there is enough data in the queue to warrant it
 * <del>Canvas resizing</del>
 * Ffmpeg (?) integration for direct to video export
+* Quick color picking with ctrl+click
+* Zoom with ctrl+stylus button
 
 ## Feature brainstorming
 
