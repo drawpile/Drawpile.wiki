@@ -10,6 +10,7 @@ Versions 0.8.x:
 * Video export from session recording (released: 0.8.2)
 * Stroke smoothing to compensate jittery mouse/tablet input (work in progress)
 * Stylus pressure response curve editing (work in progress)
+* Indexed recordings
 
 Versions 0.9.x:
 * Polish and stability
