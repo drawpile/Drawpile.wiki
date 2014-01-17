@@ -14,4 +14,10 @@ All the menu and action button shortcuts can be customized. Go to _Edit/Preferen
 
 **Rotating the view:** Hold Ctrl+space and drag to rotate the view
 
-**Zooming**: In addition to the customizable zoom in/out shortcuts (Ctrl++ & Ctrl+-), you can also zoom with the mouse scroll wheel by holding down Control.
+**Zooming**: There are three zooming methods:
+
+1. Zoom in/out with Ctrl++ and Ctrol+- (customizable)
+2. Zoom with Ctrl+mouse wheel up&down
+3. Hold Ctrl+middle mouse button (or stylus button) and drag up & down.
+
+**Quick color picking**: Hold down control and click to pick the color under the cursor.
