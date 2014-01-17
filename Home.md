@@ -4,6 +4,8 @@ See the [[Roadmap]] for the future direction of DrawPile and the [Google+ page](
 
 For more detailed information about DrawPile's architecture and network protocol, check out the [design document](https://docs.google.com/document/d/1OFSa-FDeIQFKMxSIR7inau-JfcN0cEyd33WCAbGpNoQ/pub).
 
+If you are having problems with a drawing tablet, check out the [tablet test utility](/callaa/QTabletTest), which is also included in the latest Drawpile package for Windows.
+
 Tutorials:
 
 * [[Shortcuts|Help: Shortcuts]]
