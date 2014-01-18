@@ -9,7 +9,7 @@ Versions 0.8.x:
 * Session recording (released: 0.8.2)
 * Video export from session recording (released: 0.8.2)
 * Stroke smoothing to compensate jittery mouse/tablet input (released: 0.8.3)
-* Stylus pressure response curve editing (released: 0.8.4)
+* Stylus pressure response curve editing (released: 0.8.3)
 * Indexed recordings
 
 Versions 0.9.x:
@@ -36,6 +36,7 @@ Miscellaneous features that will be implemented before 1.0.0 release.
 * Ffmpeg (?) integration for direct to video export
 * <del>Quick color picking with ctrl+click</del>
 * <del>Zoom with ctrl+stylus button</del>
+* "Pause here" marker for recordings
 
 ## Feature brainstorming
 
