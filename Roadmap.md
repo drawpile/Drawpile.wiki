@@ -13,7 +13,9 @@ Versions 0.8.x:
 * Indexed recordings
 
 Versions 0.9.x:
-* Polish and stability
+* Project name change
+* Multiserver (single server hosting multiple persistent sessions)
+* Protocol stability
 * Translations
 
 Version 1.0.0:
@@ -21,21 +23,8 @@ Version 1.0.0:
 
 ## Unsorted TODO list
 
-Miscellaneous features that will be implemented before 1.0.0 release.
-
-* Better subpixel brush rendering (currently small brushes look ugly)
-* <del>"Paste from file" action</del>
-* <del>"Remove empty annotations" action</del>
-* <del>Use QKeySequenceEdit for shortcut editing (if Qt 5.2 is available)</del>
-* <del>Serverside session history limit (adjustable): snapshot generation needs more testing!</del>
-* <del>UI for granting operator privileges to users</del>
-* <del>Local locking of hidden layers</del>
-* <del>Show remote user cursor positions</del>
 * Send streampos message every time there is enough data in the queue to warrant it
-* <del>Canvas resizing</del>
 * Ffmpeg (?) integration for direct to video export
-* <del>Quick color picking with ctrl+click</del>
-* <del>Zoom with ctrl+stylus button</del>
 * "Pause here" marker for recordings
 
 ## Feature brainstorming
@@ -44,6 +33,6 @@ Ideas for future features. Feel free to add your own here!
 
 * New paint engine (GEGL? OpenGL based painting?)
 * Encrypted connections using TLS
-* Multiserver (single server hosting multiple persistent sessions)
 * Chat widget themes
 * Spectator mode: non-participating clients.
+* (Optional) systemd support in the standalone server
