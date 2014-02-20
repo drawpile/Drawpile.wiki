@@ -24,7 +24,7 @@ Version 1.0.0:
 ## Unsorted TODO list
 
 * Send streampos message every time there is enough data in the queue to warrant it
-* Ffmpeg (?) integration for direct to video export
+* <del>Ffmpeg integration for direct to video export</del>
 * "Pause here" marker for recordings
 
 ## Feature brainstorming
