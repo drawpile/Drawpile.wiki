@@ -20,4 +20,10 @@ All the menu and action button shortcuts can be customized. Go to _Edit/Preferen
 2. Zoom with Ctrl+mouse wheel up&down
 3. Hold Ctrl+middle mouse button (or stylus button) and drag up & down.
 
+**Brush size adjustment**: The brush size can be adjusted quickly in three ways:
+
+1. Press [ or ] (customizable)
+2. Mouse wheel up&down while holding Shift
+3. Hold Shift+middle mouse button (or stylus button) and drag up & down.
+
 **Quick color picking**: Hold down control and click to pick the color under the cursor.
