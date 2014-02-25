@@ -22,7 +22,7 @@ All the menu and action button shortcuts can be customized. Go to _Edit/Preferen
 
 **Brush size adjustment**: The brush size can be adjusted quickly in three ways:
 
-1. Press [ or ] (customizable)
+1. Press \[ or \] (customizable)
 2. Mouse wheel up&down while holding Shift
 3. Hold Shift+middle mouse button (or stylus button) and drag up & down.
 
