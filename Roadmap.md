@@ -10,7 +10,7 @@ Versions 0.8.x:
 * Video export from session recording (released: 0.8.2)
 * Stroke smoothing to compensate jittery mouse/tablet input (released: 0.8.3)
 * Stylus pressure response curve editing (released: 0.8.3)
-* Indexed recordings
+* Indexed recordings (work in progress)
 
 Versions 0.9.x:
 * Project name change
@@ -36,3 +36,6 @@ Ideas for future features. Feel free to add your own here!
 * Chat widget themes
 * Spectator mode: non-participating clients.
 * (Optional) systemd support in the standalone server
+* Mobile client with QML based UI
+* QML based UI for desktop client using Qt Quick Controls?
+
