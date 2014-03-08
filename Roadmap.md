@@ -25,7 +25,7 @@ Version 1.0.0:
 
 * Send streampos message every time there is enough data in the queue to warrant it
 * <del>Ffmpeg integration for direct to video export</del>
-* "Pause here" marker for recordings
+* <del>"Pause here" marker for recordings</del>
 
 ## Feature brainstorming
 
