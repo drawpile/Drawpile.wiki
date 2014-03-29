@@ -1,4 +1,4 @@
-Since version 0.8.2, Drawpile can record the drawing session for later stroke-by-stroke playback.
+Drawpile can record a drawing session for later stroke-by-stroke playback.
 
 ## Recording
 
@@ -10,19 +10,27 @@ To play back a recording, open the file as any other image file. A player contro
 
 [[screenshot_play_recording.png|align=center]]
 
-There are three buttons that control playback: play/pause, step and step stroke. Clicking the play button will toggle automatic playback mode. Step button will play back a single event. Step stroke will quickly skip to the end of the current or next stroke.
+The dial on the left controls playback speed. Playback is toggled using the play button. The next two buttons step the recording forward either a single event or a single whole stroke.
 
-Automatic playback speed can be adjusted with the dial on the left. The max pause box lets you set the maximum pause between strokes. (Drawpile records pauses in drawing as well.)
+When the *stop on markers* box is checked, playback will automatically pause when a marker is encountered. Markers can be added during the session or by using the *Mark* button in the playback dialog. Note that markers added during playback will be lost unless saved into the recording using the *Filter* feature.
+
+Generating an *index* will allow you to jump forward and backward to any position on the recording by double clicking on the timeline or by jumping to a marker.
+
+## Filtering
+
+Filtering allows you to filter away unwanted parts of a recording, such as pauses, undone actions and selected events.
+
+Individual events from the timeline can be marked for removal by clicking on them.
 
 ## Video export
 
-Clicking on the rightmost button will pop up a dialog to configure video export.
+Clicking on the *Export video* button will pop up a dialog to configure video export.
 
-Currently, only "Image series" export format is supported. This means you must use a separate video editing program to turn the sequence of frames to a video file. This is also the preferred format if you intend on post-processing the frames, as there is no quality loss if you choose a lossless image format like PNG.
+Two export types are supported: Image series and video.
 
-Press OK to start the video export.
+Image series is the best choice if you want plan on postprocessing. Ffmpeg is used for direct video export.
 
-If you click on the little ▾ arrow next to the export button you will see a menu with the options _Save frame_, _Autosave_ and _Configure_. The Autosave option is checked by default. It means a frame will be automatically saved every time the playback is advanced. Clicking on the button itself will manually export a frame. Uncheck Autosave if you want full control over the output.
+When *autosave* is checked, a frame is automatically exported whenever playback is advanecd. Note during autoplay mode, pauses are exported as well! If you do not want pauses in the video, set max. pause to 0.
 
 Usually, the steps to export a recording are simply:
 
@@ -42,8 +50,8 @@ Convert image sequence to an animated gif using [ImageMagick](http://www.imagema
     
     [[export_hello.gif]]
 
-## Known shortcomings
+## Known issues
 
-* Pauses in playback are not exported to video
-* Direct to video export is not yet implemented
-* Seeking backwards is not yet implemented
+* Video export with soundtrack does not fully work yet
+* Playback does not stop on blue markers even when "stop on markers" is checked
+
