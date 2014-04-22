@@ -13,12 +13,12 @@ Versions 0.8.x:
 * Indexed recordings (released: 0.8.6)
 
 Versions 0.9.x:
-* Project name change
-* Multiserver (single server hosting multiple persistent sessions)
-* Protocol stability
+* Multiserver (work in progress)
 * Translations
 
 Version 1.0.0:
+* Project name change (undecided)
+* Stable protocol
 * Stable version with ports for Windows and OSX
 
 ## Unsorted TODO list
