@@ -33,7 +33,6 @@ Ideas for future features. Feel free to add your own here!
 * Encrypted connections using TLS
 * Chat widget themes
 * Spectator mode: non-participating clients.
-* (Optional) systemd support in the standalone server
 * Mobile client with QML based UI
 * QML based UI for desktop client using Qt Quick Controls?
 
