@@ -1,0 +1,48 @@
+The Drawpile client has a builtin server for quickly hosting drawing sessions, but a dedicated server is also included. The dedicated server has the following extra features:
+
+* No GUI, so it can run on headless boxes
+* Multiple sessions on a single server
+* Sessions that can be joined again even after every user has left
+* Systemd socket activation support
+
+Typical use cases for running the dedicated server instead of using the built-in are:
+
+* Home network is behind a NAT firewall
+* A public/semi public server for a group of users
+* Hosting long running sessions
+
+## Starting from the command line
+
+Run `drawpile-srv -h` to get a list of supported command line parameters. These are the most commonly needed:
+
+* `--verbose` makes the server print extra debugging information
+* `--port <port>` selects the port on which the server will listen
+* `--listen <address>` restricts the server to listening on just the specified address
+* `--persistent` enables support for persistent sessions
+* `--config` read settings from a configuration file
+
+Simply running `drawpile-srv` will start the server with reasonable defaults.
+
+By default, the server supports multiple sessions. A user who is logging in will be presented a dialog box for selecting which session to join. Using the parameter `--sessions 1` puts the server in single session mode (like the built-in server), in which case users will automatically join the only available session.
+
+## Using systemd
+
+Drawpile server can be started in two ways using systemd. The server can be started directly with `systemctl start drawpile-srv` or by socket activation using `systemctl start drawpile-srv.socket`. When socket activation is used, the server is started on-demand when the first client connects. Note that when using SA, the `--port` and `--listen` parameters are ignored. The listening address is configured in the `drawpile-srv.socket` unit file.
+
+Use `systemctl enable drawpile-srv` or `systemctl enable drawpile-srv.socket` to automatically start the server on boot.
+
+## Persistent sessions
+
+Normally, a session is automatically deleted after the last user logs out. Running the server with the `--persistent` option enables support for sessions that will remain available even after they are vacated. Note that the user must explicitly request for the server to be made persistent. This is done by checking the "Persistent" checkbox on the hosting dialog. The session can also later be made persistent using the `/persist` operator command. A persistent session can be made non-persistent with the `/nopersist` command.
+
+To prevent old sessions from piling up, it is a good idea to use the `--expire` option. Setting this option will cause vacant sessions to be deleted after the given time. For example, `--expire 12h` or `--expire 0.5d` will set the expiration time to 12 hours.
+
+## Recording sessions
+
+The server can automatically record all sessions. Use the `--record` parameter to set the file name pattern. When starting a recording, the filename is created by filling out the following placeholders:
+
+* `%d` is replaced with the current date (YYYY-MM-DD)
+* `%h` is replaced with the current time (HH.MM.SS)
+* `%i` is replaced with the session ID number
+
+For example, `--record "~/recordings/session-%i (%d %h).dprec"` might produce a file named `session-1 (2014-05-20 15.35.04).dprec`
