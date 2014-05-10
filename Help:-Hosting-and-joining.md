@@ -10,7 +10,9 @@ By default, DrawPile starts the built-in server for the session with some reason
 
 [[screenshot_hostdialog_advanced.png|align=center]]
 
-To use a dedicated server, select *Host on a remote server* and enter the address of the server. If the server is not running on the default port, include the port as well. (E.g.: 192.168.1.10<b>:4567</b>)
+To use a [[dedicated server|Help: Dedicated server]], select *Host on a remote server* and enter the address of the server. If the server is not running on the default port, include the port as well. (E.g.: 192.168.1.10<b>:4567</b>)
+
+A dedicated server may support *persistent sessions*. Normally, the session is removed from the server as soon as the last user leaves it, but a persistent session will remain open for new users to join even after it has become vacant.
 
 Press *Host* to start the session.
 
