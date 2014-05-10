@@ -30,7 +30,7 @@ Version 1.0.0:
 Ideas for future features. Feel free to add your own here!
 
 * New paint engine (GEGL? OpenGL based painting?)
-* Encrypted connections using TLS
+* <del>Encrypted connections using TLS</del>
 * Chat widget themes
 * Spectator mode: non-participating clients.
 * Mobile client with QML based UI
