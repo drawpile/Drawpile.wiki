@@ -22,6 +22,7 @@ Run `drawpile-srv -h` to get a list of supported command line parameters. These 
 * `--config` read settings from a configuration file
 * `--host-password <password>` sets the password needed to host sessions on this server
 * `--title <title>` sets the server title that is shown in the session selection dialog when a user logs in. The title may include line breaks and URLs will be turned into clickable links.
+* `--ssl-key` and `--ssl-cert` enables SSL support. See the [[Security|Help: Security]] page for more information.
 
 Simply running `drawpile-srv` will start the server with reasonable defaults. Note that there is no default hosting password, so if you do not want to run a server where anyone may host sessions, use `--host-password`!
 
