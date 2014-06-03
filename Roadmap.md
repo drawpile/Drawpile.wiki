@@ -13,7 +13,8 @@ Versions 0.8.x:
 * Indexed recordings (released: 0.8.6)
 
 Versions 0.9.x:
-* Multiserver (work in progress)
+* Multiserver (released: 0.9.0)
+* Session hibernation
 * Translations
 
 Version 1.0.0:
