@@ -10,3 +10,4 @@
 * [[Recording and video export|Help: Recording and video export]]
 * [[Lag|Help: Lag]]
 * [[Dedicated server|Help: Dedicated server]]
+* [[Security|Help: Security]]
