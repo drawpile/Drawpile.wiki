@@ -27,3 +27,5 @@ All the menu and action button shortcuts can be customized. Go to _Edit/Preferen
 3. Hold Shift+middle mouse button (or stylus button) and drag up & down.
 
 **Quick color picking**: Hold down control and click to pick the color under the cursor.
+
+**Tool slots**: Switch quickly between tool configurations using the tool slot buttons on the tool settings dock or the number keys 1-5.
