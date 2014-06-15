@@ -19,7 +19,7 @@ Run `drawpile-srv -h` to get a list of supported command line parameters. These 
 * `--port <port>` selects the port on which the server will listen
 * `--listen <address>` restricts the server to listening on just the specified address
 * `--persistent` enables support for persistent sessions
-* `--config` read settings from a configuration file
+* `--config` read settings from a configuration file, subject to command line overrides (see below)
 * `--host-password <password>` sets the password needed to host sessions on this server
 * `--title <title>` sets the server title that is shown in the session selection dialog when a user logs in. The title may include line breaks and URLs will be turned into clickable links.
 * `--ssl-key` and `--ssl-cert` enables SSL support. See the [[Security|Help: Security]] page for more information.
@@ -27,6 +27,19 @@ Run `drawpile-srv -h` to get a list of supported command line parameters. These 
 Simply running `drawpile-srv` will start the server with reasonable defaults. Note that there is no default hosting password, so if you do not want to run a server where anyone may host sessions, use `--host-password`!
 
 By default, the server supports multiple sessions. A user who is logging in will be presented a dialog box for selecting which session to join. Using the parameter `--sessions 1` puts the server in single session mode (like the built-in server), in which case users will automatically join the only available session.
+
+## Config file format
+The config file, which uses an INI format, may be used to specify options normally passed on the command line.
+```
+[General]
+verbose=true
+persistent=true
+expire=1d
+title=Local Drawpile
+ssl-cert=/home/drawpile/drawpile.server.crt
+ssl-key=/home/drawpile/drawpile.server.key
+```
+The config file is overridden by the command line.
 
 ## Using systemd
 
