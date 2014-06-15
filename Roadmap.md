@@ -14,11 +14,10 @@ Versions 0.8.x:
 
 Versions 0.9.x:
 * Multiserver (released: 0.9.0)
-* Session hibernation
-* Translations
+* Session hibernation (work in progress)
+* Translations (work in progress)
 
 Version 1.0.0:
-* Project name change (undecided)
 * Stable protocol
 * Stable version with ports for Windows and OSX
 
@@ -31,7 +30,6 @@ Version 1.0.0:
 Ideas for future features. Feel free to add your own here!
 
 * New paint engine (GEGL? OpenGL based painting?)
-* <del>Encrypted connections using TLS</del>
 * Chat widget themes
 * Spectator mode: non-participating clients.
 * Mobile client with QML based UI
