@@ -39,7 +39,7 @@ title=Local Drawpile
 ssl-cert=/home/drawpile/drawpile.server.crt
 ssl-key=/home/drawpile/drawpile.server.key
 ```
-The config file is overridden by the command line.
+The config file is overridden by the command line. The use of backslashes in paths may be problematic; try slashes instead.
 
 ## Using systemd
 
