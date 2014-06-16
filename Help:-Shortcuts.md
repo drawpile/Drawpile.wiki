@@ -36,7 +36,7 @@ Many client functions can be controlled by operators without leaving the chat wi
 
 * /[de]op <id> - Grant or revoke the given user's operator status
 * /kick <id> - Disconnect the given user
-* /[un]lock [<id>] - Lock or unlock the entire canvas, or the given user
+* /[un]lock \[<id>\] - Lock or unlock the entire canvas, or the given user
 * /[un]locklayerctrl - Lock or unlock layer controls for non-operators
 * /password <pass> - Set session password. Empty string removes the password
 * /close - Disallow new logins to the session
