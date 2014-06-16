@@ -29,3 +29,18 @@ All the menu and action button shortcuts can be customized. Go to _Edit/Preferen
 **Quick color picking**: Hold down control and click to pick the color under the cursor.
 
 **Tool slots**: Switch quickly between tool configurations using the tool slot buttons on the tool settings dock or the number keys 1-5.
+
+## Chat commands
+
+Many client functions can be controlled by operators without leaving the chat window. 
+
+* /[de]op <id> - Grant or revoke the given user's operator status
+* /kick <id> - Disconnect the given user
+* /[un]lock [<id>] - Lock or unlock the entire canvas, or the given user
+* /[un]locklayerctrl - Lock or unlock layer controls for non-operators
+* /password <pass> - Set session password. Empty string removes the password
+* /close - Disallow new logins to the session
+* /open - Allow logins again
+* /[un]locknew - Lock or unlock new users by default
+* /title <title> - Set session title
+* /force_snapshot - Request that the server generate a new snapshot
