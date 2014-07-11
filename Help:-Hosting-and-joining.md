@@ -6,7 +6,7 @@ To host a drawing session, select the *Host* item from the *Session* menu.
 
 The session title and password are optional. The title, if set, is shown in the program title bar during the session. If no password is set, any client may join the session.
 
-By default, DrawPile starts the built-in server for the session with some reasonable default settings. If you want to host the session on a dedicated server, go to the *Advanced* tab.
+By default, Drawpile starts the built-in server for the session with some reasonable default settings. If you want to host the session on a dedicated server, go to the *Advanced* tab.
 
 [[screenshot_hostdialog_advanced.png|align=center]]
 
@@ -40,7 +40,7 @@ Solutions 1 and 2 are not often possible or practical, so that leaves port forwa
 
 If you have a local firewall (Windows firewall, Comodo, McAfee, F-secure, etc.), you need to configure that as well. For more detailed guides, check out [portforward.com](http://portforward.com/).
 
-When hosting from behind a NAT, the address in the status bar is your private network address. For people from the outside Internet to join your session, you need to give out your public IP address. DrawPile 0.7.2 can look up your externally visible IP address automatically using ipecho.net service.
+When hosting from behind a NAT, the address in the status bar is your private network address. For people from the outside Internet to join your session, you need to give out your public IP address. Drawpile 0.7.2 can look up your externally visible IP address automatically using ipecho.net service.
 
 [[screenshot_netstatus_ctxmenu.png]]
 
