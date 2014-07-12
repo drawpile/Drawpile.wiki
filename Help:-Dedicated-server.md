@@ -53,6 +53,12 @@ Normally, a session is automatically deleted after the last user logs out. Runni
 
 To prevent old sessions from piling up, it is a good idea to use the `--expire` option. Setting this option will cause vacant sessions to be deleted after the given time. For example, `--expire 12h` or `--expire 0.5d` will set the expiration time to 12 hours.
 
+## Authenticated users
+
+Since version 0.9.2, Drawpile supports password protected usernames. There are two login types: guest and authenticated. If an entry in the userfile exists for a given username, a password is needed to log in as that user. Identified users can be granted special privileges, such as the right to host sessions. A user can also be flagged as a moderator, which gives them a permanent session operator status and allows access to closed and password protected sessions.
+
+The server can potentially support a number of authentication back ends, but currently only a userfile based one is implemented. See `doc/logins.md` for more information about authenticated logins.
+
 ## Recording sessions
 
 The server can automatically record all sessions. Use the `--record` parameter to set the file name pattern. When starting a recording, the filename is created by filling out the following placeholders:
