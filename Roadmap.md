@@ -34,4 +34,5 @@ Ideas for future features. Feel free to add your own here!
 * Spectator mode: non-participating clients.
 * Mobile client with QML based UI
 * QML based UI for desktop client using Qt Quick Controls?
+* Scripting support for custom chat commands, etc.
 
