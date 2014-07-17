@@ -2,7 +2,7 @@ The built-in chat panel can be toggled on and off via the *View->Chat* menu item
 
 The chat messages are sent to the current users of the session. (Prior to version 0.9.2 the messages were stored as part of the session.) If you want to make an announcement that will be shown to users logging in later, prefix the message with `/!`. For example:
 
-    /!Hello and welcome a Drawpile test session!
+    /!Hello and welcome to a Drawpile test session!
 
 The chat panel can also be used to input various commands. Commands all start with a `/` (if you want to send a message starting with /, just add a space before the slash.)
 All users can use the following commands:
