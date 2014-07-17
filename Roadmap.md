@@ -14,8 +14,8 @@ Versions 0.8.x:
 
 Versions 0.9.x:
 * Multiserver (released: 0.9.0)
-* Session hibernation (work in progress)
-* Translations (work in progress)
+* Session hibernation (released: 0.9.2)
+* Translations (now supported)
 
 Version 1.0.0:
 * Stable protocol
