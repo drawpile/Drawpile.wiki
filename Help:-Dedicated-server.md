@@ -64,7 +64,7 @@ The server can potentially support a number of authentication back ends, but cur
 The server can automatically record all sessions. Use the `--record` parameter to set the file name pattern. When starting a recording, the filename is created by filling out the following placeholders:
 
 * `%d` is replaced with the current date (YYYY-MM-DD)
-* `%h` is replaced with the current time (HH.MM.SS)
+* `%t` is replaced with the current time (HH.MM.SS)
 * `%i` is replaced with the session ID number
 
-For example, `--record "~/recordings/session-%i (%d %h).dprec"` might produce a file named `session-1 (2014-05-20 15.35.04).dprec`
+For example, `--record "~/recordings/session-%i (%d %t).dprec"` might produce a file named `session-1 (2014-05-20 15.35.04).dprec`
