@@ -12,5 +12,5 @@ cmake ..<br>
 make<br>
 sudo make install<br>
 
-If you want to make the debug build, only build the server, or have built Qt yourself, use cmake options:<br>
+If you want to make the debug build, only build the server, or have built Qt, use cmake options:<br>
 cmake -DCMAKE_BUILD_TYPE=debug -DCLIENT=off -DCMAKE_PREFIX_PATH=/usr/local/Qt-5.3.1 -DCMAKE_INSTALL_RPATH:STRING="/usr/local/Qt-5.3.1/lib" ..
