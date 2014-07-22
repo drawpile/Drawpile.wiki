@@ -20,7 +20,7 @@ Next, you need to let your friends know the host address. The address is shown i
 
 [[screenshot_netstatus.png]]
 
-Right click to copy the address to the clipboard. Note that the builtin server typically uses the default port (27750), but if that is not available, a random port is chosen. If a non-default port is used, it is included in the address. (E.g. 192.168.1.10:27751)
+Right click to copy the address to the clipboard. Note that the builtin server typically uses the default port (27750), but if that is not available, a random port is chosen. If a non-default port is used, it is included in the address. (E.g. 192.168.1.10:27751) Instead of just the server address, you can also copy the whole URL of the active session. This is useful when hosting on a dedicated server with multiple simultaneous sessions.
 
 ### Dealing with firewalls
 
