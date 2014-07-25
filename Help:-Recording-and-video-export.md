@@ -4,6 +4,8 @@ Drawpile can record a drawing session for later stroke-by-stroke playback.
 
 To record a session, select the _Record..._ entry from the _File_ menu. If the whole session history is still in memory, the recording will start from the beginning. Otherwise, the recording will start with a snapshot of the current state. The symbol in the right corner of the status bar will change to indicate that the recording is in progress. Stop the recording by clicking on _Stop recording_ from the file menu. The recording will also stop cleanly if you close the window.
 
+As of 0.9.4, recordings may be made in .dprecz/.gz, .bz2 or .xz format by appending the appropriate extension when saving. (If Drawpile has been compiled with the built-in KArchive, only .dprecz/.gz is available.)
+
 ## Playback
 
 To play back a recording, open the file as any other image file. A player control dialog will pop up:
@@ -12,9 +14,11 @@ To play back a recording, open the file as any other image file. A player contro
 
 The dial on the left controls playback speed. Playback is toggled using the play button. The next two buttons step the recording forward either a single event or a single whole stroke.
 
-When the *stop on markers* box is checked, playback will automatically pause when a marker is encountered. Markers can be added during the session or by using the *Mark* button in the playback dialog. Note that markers added during playback will be lost unless saved into the recording using the *Filter* feature.
+When the *stop on markers* box is checked, playback will automatically pause when a marker is encountered. Markers can be added during the session or by using the *Mark* button in the playback dialog. Markers added during playback will be lost unless saved into the recording using the *Filter* feature.
 
 Generating an *index* will allow you to jump forward and backward to any position on the recording by double clicking on the timeline or by jumping to a marker.
+
+Compressed recordings may not be indexed, nor does the playback progress bar work with them.
 
 ## Filtering
 
