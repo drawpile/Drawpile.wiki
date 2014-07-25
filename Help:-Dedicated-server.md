@@ -4,6 +4,7 @@ The Drawpile client has a builtin server for quickly hosting drawing sessions, b
 * Multiple sessions on a single server
 * Sessions that can be joined again even after every user has left
 * Systemd socket activation support
+* SSL support
 
 Typical use cases for running the dedicated server instead of using the built-in are:
 
@@ -30,15 +31,14 @@ By default, the server supports multiple sessions. A user who is logging in will
 
 ## Config file format
 The config file, which uses an INI format, may be used to specify options normally passed on the command line.
-```
-[General]
-verbose=true
-persistent=true
-expire=1d
-title=Local Drawpile
-ssl-cert=/home/drawpile/drawpile.server.crt
-ssl-key=/home/drawpile/drawpile.server.key
-```
+
+    verbose=true
+    persistent=true
+    expire=1d
+    title=Local Drawpile
+    ssl-cert=/home/drawpile/drawpile.server.crt
+    ssl-key=/home/drawpile/drawpile.server.key
+
 The config file is overridden by the command line. The use of backslashes in paths may be problematic; try slashes instead.
 
 ## Using systemd
@@ -49,7 +49,7 @@ Use `systemctl enable drawpile-srv` or `systemctl enable drawpile-srv.socket` to
 
 ## Persistent sessions
 
-Normally, a session is automatically deleted after the last user logs out. Running the server with the `--persistent` option enables support for sessions that will remain available even after they are vacated. Note that the user must explicitly request for the server to be made persistent. This is done by checking the "Persistent" checkbox on the hosting dialog. The session can also later be made persistent using the `/persist` operator command. A persistent session can be made non-persistent with the `/nopersist` command.
+Normally, a session is automatically deleted after the last user logs out. Running the server with the `--persistent` option allows sessions to remain available even after they are vacated. Note that the user must explicitly request for the session to be made persistent. This is done by checking the "Persistent" checkbox on the hosting dialog. The session can also later be made (non)persistent using the `/persistence on/off` operator command.
 
 To prevent old sessions from piling up, it is a good idea to use the `--expire` option. Setting this option will cause vacant sessions to be deleted after the given time. For example, `--expire 12h` or `--expire 0.5d` will set the expiration time to 12 hours.
 
