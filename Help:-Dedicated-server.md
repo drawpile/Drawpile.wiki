@@ -68,3 +68,5 @@ The server can automatically record all sessions. Use the `--record` parameter t
 * `%i` is replaced with the session ID number
 
 For example, `--record "~/recordings/session-%i (%d %t).dprec"` might produce a file named `session-1 (2014-05-20 15.35.04).dprec`
+
+As of 0.9.4, .dprecz/.gz may be used to create a compressed recording (as may .bz2 or .xz if the bundled KArchive is not being used).
