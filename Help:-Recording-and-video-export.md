@@ -4,7 +4,7 @@ Drawpile can record a drawing session for later stroke-by-stroke playback.
 
 To record a session, select the _Record..._ entry from the _File_ menu. If the whole session history is still in memory, the recording will start from the beginning. Otherwise, the recording will start with a snapshot of the current state. The symbol in the right corner of the status bar will change to indicate that the recording is in progress. Stop the recording by clicking on _Stop recording_ from the file menu. The recording will also stop cleanly if you close the window.
 
-As of 0.9.4, recordings may be made in .dprecz/.gz, .bz2 or .xz format by appending the appropriate extension when saving. (If Drawpile has been compiled with the built-in KArchive, only .dprecz/.gz is available.)
+As of 0.9.4, compressed recordings may be made in .dprecz/.gz format by using the appropriate extension when saving. (Custom-compiled versions of Drawpile with the full version of KArchive also support .bz2 and .xz.)
 
 ## Playback
 
