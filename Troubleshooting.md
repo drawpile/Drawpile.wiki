@@ -5,3 +5,7 @@ Make sure you have the latest OpenSSL library version installed. A Windows versi
 ## Ffmpeg executable not found
 
 This message is shown in the video export dialog if Ffmpeg is not found. Ffmpeg can be downloaded at [ffmpeg.org](https://www.ffmpeg.org/). Set the path to the ffmpeg executable in Drawpile's preferences dialog.
+
+## Wonky/unusable lines when using a graphics tablet
+
+This problem is most likely caused by an incompatibility between Qt and the graphics tablet driver. As a workaround, try disabling tablet support from the preferences dialog. This causes Drawpile to treat the tablet like a mouse, meaning invalid data in the tablet events get ignored. A downside is that you will also lose support for stylus pressure sensitivity.
