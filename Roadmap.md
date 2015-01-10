@@ -35,6 +35,4 @@ Ideas for future features. Feel free to add your own here!
 * Mobile client with QML based UI
 * QML based UI for desktop client using Qt Quick Controls?
 * Scripting support for custom chat commands, etc.
-* Protocol redesign
-  * Better separation of meta and command messages: Move most of the ACL logic to the client (e.g. checking of per layer access controls.) This would allow the server to treat command messages as opaque data and could support multiple client versions at once. It will also simplify the server, since it will not have to track the session state at all anymore.
-  * Semi-trusted servers: if the server does not need to be able to parse command messages, they can be encrypted. Derive two keys from session password: one for encrypting the messages and other to use as the session login password.
+* Announce sessions: notify a web service of a session in progress so it can be listed on a website.
