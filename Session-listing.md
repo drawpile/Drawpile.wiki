@@ -63,6 +63,7 @@ Returns (200 OK):
     [
     {
         "host": "host address",
+        "port": "host port",
         "id": "session ID",
         "title": "session title",
         "users": number of users,
@@ -72,7 +73,7 @@ Returns (200 OK):
     }, ...
     ]
 
-The `host` and `id` fields form an unique key.
+The `host`, `port` and `id` fields form an unique key.
 
 The following query parameters can be used:
 
@@ -87,6 +88,7 @@ The request body:
 
     {
         "host": "host address",
+        "port": "host port",
         "id": "session id",
         "title": "session title",
         "users": user count,
@@ -96,6 +98,8 @@ The request body:
 The `host`, `id` and `title` fields are required. The title may be empty, but this is not recommended. The server may choose to hide untitled sessions.
 
 If the `host` field is left blank, the IP address of the client making the request will be used. This is useful when hosting with the built-in server, as it obliviates the need for the client to do a public IP lookup before sending the announcement.
+
+If no port is specified, the default (27750) is used.
 
 The server may check that the session exists by connecting to the announced host. (Most servers will probably not implement this feature.)
 
