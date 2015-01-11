@@ -153,6 +153,9 @@ An announcement is unlisted automatically when it has not been refreshed in a lo
 
 `DELETE /sessions/:id/`
 
+Returns 204 No Content on success.  
+Returns the same errors as the Refresh call.
+
 ## Security
 
 HTTPS should be preferred.
