@@ -22,9 +22,10 @@ When the session is started, the client will make a HTTP request to the API to m
 
 ## Joining sessions
 
-`TODO: join dialog mockup`
+[[sessionfinder-mockup.png|align=center]]
 
-Add a button to join dialog that expands the dialog into a session selector style list of sessions?
+Clicking on a button in the Join dialog pops up the session finder dialog (mockup above), which fetches
+listings from the selected server.
 
 ## Server API
 
