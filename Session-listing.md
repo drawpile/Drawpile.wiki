@@ -96,6 +96,8 @@ The `host`, `id` and `title` fields are required. The title may be empty, but th
 
 If the `host` field is left blank, the IP address of the client making the request will be used. This is useful when hosting with the built-in server, as it obliviates the need for the client to do a public IP lookup before sending the announcement.
 
+The server may check that the session exists by connecting to the announced host. (Most servers will probably not implement this feature.)
+
 Successful response (200 OK):
 
     {
@@ -116,6 +118,7 @@ Possible error codes are:
 
  * DUPLICATE: session at this host and ID is already listed.
  * LOCALIP: a non-public IP address was given as the host address.
+ * CANNOTCONNECT: the server was unable to connect to the host. (Not all servers make this check)
  * BADDATA: invalid data was passed.
 
 ### Refreshing an announcement
