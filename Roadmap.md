@@ -35,4 +35,4 @@ Ideas for future features. Feel free to add your own here!
 * Mobile client with QML based UI
 * QML based UI for desktop client using Qt Quick Controls?
 * Scripting support for custom chat commands, etc.
-* Announce sessions: notify a web service of a session in progress so it can be listed on a website.
+* Configurable canvas shortcut keys (ctrl, alt, space, etc.)
