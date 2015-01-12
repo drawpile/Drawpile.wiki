@@ -65,6 +65,7 @@ Returns (200 OK):
         "host": "host address",
         "port": "host port",
         "id": "session ID",
+        "protocol": "protocol version",
         "title": "session title",
         "users": number of users,
         "password": true/false (is the session password protected),
@@ -78,7 +79,8 @@ The `host`, `port` and `id` fields form an unique key.
 The following query parameters can be used:
 
 * `?title=substring` filter sessions to those whose title contains the given substring
-* `?hashtag=tag1,tag2,...` filter sessions to those whose title contains all of the given hashtags. The '#' character should be omitted.
+* <del>`?hashtag=tag1,tag2,...` filter sessions to those whose title contains all of the given hashtags. The '#' character should be omitted.</del> (future)
+* `?protocol=version` show only sessions with the given protocol version
 
 ### Session announcement
 
@@ -90,12 +92,13 @@ The request body:
         "host": "host address",
         "port": "host port",
         "id": "session id",
+        "protocol": "protocol version",
         "title": "session title",
         "users": user count,
         "password": boolean (is the session password protected),
     }
 
-The `host`, `id` and `title` fields are required. The title may be empty, but this is not recommended. The server may choose to hide untitled sessions.
+The `host`, `id`, `protocol` and `title` fields are required. The title may be empty, but this is not recommended. The server may choose to hide untitled sessions.
 
 If the `host` field is left blank, the IP address of the client making the request will be used. This is useful when hosting with the built-in server, as it obliviates the need for the client to do a public IP lookup before sending the announcement.
 
