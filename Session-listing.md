@@ -1,4 +1,4 @@
-This is a design/brainstorming document for the Public Session Listings feature.
+This is a design document for the Public Session Listings feature.
 
 The purpose of the feature is to allow users to announce drawing sessions open to the public and to discover sessions to join, directly from the application.
 
@@ -7,6 +7,12 @@ There are three parts to the feature:
 * Session announcement UI and web service client
 * Session discovery UI and web service client
 * Server that provides a REST API for session listings
+
+## Definition of terms
+
+* **Server** is the Web server providing the API
+* **Host** is the Drawpile server where the session is running
+* **Client** is the API consumer (which can be either a Drawpile Client or Server)
 
 ## Announcing sessions
 
@@ -19,6 +25,8 @@ To announce the session, the user checks the *Announce at* checkbox and selects 
 More lists can be added from the settings dialog. A list definition consists of two parts: the name which is shown in the dropdown and the API URL.
 
 When the session is started, the client will make a HTTP request to the API to make the announcement. The request is repeated every few minutes to indicate the session is still ongoing, and also when information such as the session title or number of logged in users changes.
+
+Note. In this case, *client* refers to the announcer API consumer, which is (or may be) implemented in the Drawpile server, rather than the client application.
 
 ## Joining sessions
 
@@ -43,7 +51,8 @@ Returns (200 OK):
     {
         "api_name": "drawpile-session-list",
         "version": "1.0",
-        "name": "listing name"
+        "name": "listing name",
+        "description": "listing description"
     }
 
 When a list is added to Drawpile, it makes a request to this URL to make
@@ -52,7 +61,7 @@ sure the API is of the correct type and version.
 The `api_name` should be `drawpile-session-list`.
 The version uses a semantic versioning scheme. The major number changes when backwards incompatible changes are made, and the minor version when the changes are backwards compatible. E.g. a client for version `1.0` will be able to use API versions `1.1` or `1.9`, but not `2.0`. A client for `1.1`, however, will not be able to use API `1.0`.
 
-The `name` is the name that will be shown in the list selection dropdown.
+The `name` is the name that will be shown in the list selection dropdown. The `description` text is a longer description (few sentences at most) of the list.
 
 ### Session list
 
@@ -69,12 +78,13 @@ Returns (200 OK):
         "title": "session title",
         "users": number of users,
         "password": true/false (is the session password protected),
-        "started": "YYYY-MM-DDTHH:MM:SS" (timestamp in ISO 8601 format)
-        "last_active": "YYYY-MM-DDTHH:MM:SS" (last refresh timestamp)
+        "owner": "username",
+        "started": "YYYY-MM-DD HH:MM:SS" (timestamp in ISO 8601 format, UTC+0 timezone)
+        "last_active": "YYYY-MM-DD HH:MM:SS" (last refresh timestamp)
     }, ...
     ]
 
-The `host`, `port` and `id` fields form an unique key.
+The `host`, `port` and `id` fields form a unique key.
 
 The following query parameters can be used:
 
@@ -93,18 +103,21 @@ The request body:
         "port": "host port",
         "id": "session id",
         "protocol": "protocol version",
+        "owner": "username",
         "title": "session title",
         "users": user count,
         "password": boolean (is the session password protected),
     }
 
-The `host`, `id`, `protocol` and `title` fields are required. The title may be empty, but this is not recommended. The server may choose to hide untitled sessions.
+The `id`, `protocol`, `owner` and `title` fields are required. The title may be empty, but this is not recommended. The server may choose to hide untitled sessions.
 
-If the `host` field is left blank, the IP address of the client making the request will be used. This is useful when hosting with the built-in server, as it obliviates the need for the client to do a public IP lookup before sending the announcement.
+When the `host` field is omitted or left blank, the IP address of the client making the request will be used.
 
 If no port is specified, the default (27750) is used.
 
 The server may check that the session exists by connecting to the announced host. (Most servers will probably not implement this feature.)
+
+The `owner` field is the name of the user who started the session.
 
 Successful response (200 OK):
 
@@ -131,9 +144,9 @@ Possible error codes are:
 
 ### Refreshing an announcement
 
-The announcement should be refreshed every few minutes to let the server know the session is still active. The server should treat all listings whose `last_active` timestamp is older than a certain treshold (TODO how long?) as ended.
+The announcement should be refreshed every few minutes to let the server know the session is still active.
 
-`PUT /sessions/:id`
+`PUT /sessions/:id/`
 
 The `id` is the listing ID number. The HTTP header `X-Update-Key` should be set to the update key.
 
@@ -142,8 +155,12 @@ The request body:
     {
         "title": "new title",
         "users": new user count,
-        "password": is a password required
+        "password": is a password required,
+        "owner": "session owner's name"
     }
+
+All fields are optional. If the values have not changed since the last refresh, an empty request (`{ }`) can be
+sent to just update the `last_active` timestamp.
 
 Successful response (200 OK):
 
@@ -157,6 +174,7 @@ Error 403 Forbidden is returned when the listing is found, but the update key is
 ### Unlisting an announcement
 
 An announcement is unlisted automatically when it has not been refreshed in a long enough time. It can also be explicitly unlisted with a DELETE call.
+The HTTP header `X-Update-Key` must be set.
 
 `DELETE /sessions/:id/`
 
@@ -168,3 +186,4 @@ Returns the same errors as the Refresh call.
 HTTPS should be preferred.
 
 TODO: authentication?
+
