@@ -10,4 +10,5 @@ Note. The help pages on this wiki are updated to match the current development v
 
 [[Protocol v4]] - design document for the next major protocol revision  
 [[Session listing]] - design document for a public session listing feature  
+[[Retroactive consistency]] - how the lag-free synchronization method works  
 [[Building from sources]] - how to build Drawpile from sources
