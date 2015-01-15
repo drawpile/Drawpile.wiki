@@ -58,7 +58,7 @@ versions in the same session would not appear the same.
 
 ## The new message categorization
 
-[[protocol4_types.png|align=center]]
+[[images/protocol4_types.png|align=center]]
 
  * Control
    * Server message (new)
@@ -120,18 +120,24 @@ should still enforce context IDs to prevent users from impersonating each other.
 To this end, the context ID is moved to the message envelope:
 
     struct Message {
+        uint16_t payloadLength;
         uint8_t messageType;
         uint8_t contextId;
-        uint16_t payloadLength;
         char *payload;
     };
 
 As before, ID 0 is reserved for the server itself and clients that have
 not yet joined a session.
 
+When a pre-v4 client connects to a server, it will interpret the new contextId
+byte (which is always zero during login) as the first byte of the message payload.
+Since the login payload is a UTF-8 encoded string, the zero byte will cause the
+string to be interpreted as zero length. The client will display a
+"unsupported server" message and disconnect.
+
 ## Access controls
 
-[[protocol4_acl.png|align=right]]
+[[images/protocol4_acl.png|align=right]]
 
 From the client perspective, the biggest change is how access controls are handled.
 Previously, the server was the one solely responsible for enforcing user locks.
@@ -165,3 +171,123 @@ they can be encrypted. The server will naturally know something about the sessio
 
 This functionality is out of scope for this document, but the protocol should be
 designed to accomodate this feature.
+
+## Changed messages
+
+With the exception of the context ID move, most of messages remain unchanged
+from the previous protocol version.
+
+
+### Server message
+
+The server message replaces both the login message type and the *OPCMD* type Chat messages.
+Server messages are now JSON encoded.
+
+Messages sent by the client typically take this form:
+
+    {
+        "cmd": "command name",
+        "args": [ ... ],
+        "kwargs": { ... }
+    }
+
+The args is a list of positional arguments and kwargs is a map of named arguments. Both are optional.
+
+The typical form for messages sent by the server is:
+
+    {
+        "type": "message",
+        "error": "error code" (when type="error"),
+        "message: "message contents or human readable error message"
+    }
+
+Possible types are:
+
+ * **message**: a generic message (typically shown in the chat window)
+ * **alert**: an alert type message (typically shown in the alert popup balloon)
+ * **error**: an error message (in response to a command)
+ * **result**: output of a successfull command
+
+### Login
+
+The login messages are fairly straightforward conversions of the old login messages to JSON.
+
+For example, session list is updated with:
+
+    {
+        "title": "server title",
+        "update_sessions": [
+        {
+            "id": "session ID",
+            "protocol": "protocol version",
+            "users": user count,
+            "founder": "user name",
+            "title": "title",
+            "password": true,
+            "closed": true,
+            "persistent": true
+        }, ...
+        ],
+        "remove_sessions": ["id 1", "id 2", ...]
+    }
+
+To host a new session, the client sends:
+
+    {
+        "cmd": "host",
+        "kwargs": {
+            "id": "custom session ID" (optional),
+            "protocol": "protocol version",
+            "user_id": desired user ID (1-255),
+            "password": "session password" (optional),
+            "host_password: "hosting password" (if needed)
+        }
+    }
+
+And to join a session:
+
+    {
+        "cmd": "join",
+        "args": ["session ID"],
+        "kwargs": {
+            "password": "session password" (if needed)
+        }
+    }
+
+The response to a successful host/join command is:
+
+    {
+        "status": "joined",
+        "session": "session ID",
+        "user": user ID (1-255)
+    }
+
+### Report abuse
+
+This is a new command. It is used to report misbehaving clients to the server.
+
+Since the majority of message types are now opaque, the server cannot identify clients
+who are spewing garbage. Upon receiving invalid data, or an excessive amount of commands
+despite being locked, a client should report the culprit to the server.
+
+Some initial ideas:
+
+ * Quorum: majority of clients must report abuse before action is taken
+ * Operator immunity: prevent use of abuse report to take over sessions
+ * Weighted votes: should operators' report be worth more than one vote?
+ * Is this needed at all? Operators can kick users directly.
+ * Perhaps useful for autobanning repeat offenders?
+
+### Session ownership
+
+Previously, session ownership/operator status was assigned with the User Attributes command,
+which is now removed.
+
+The payload of the SO message is a list of context IDs. The list implicitly
+contains the ID of the user sending the message (i.e. users cannot deop themselves)
+The new operator list replaces the existing one.
+
+The SO message is accepted only if it is sent by another session owner, or the server itself.
+Since this message is in the Transparent part of the protocol, the server should drop SO
+messages from users who are not operators.
+
