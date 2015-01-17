@@ -80,7 +80,6 @@ Returns (200 OK):
         "password": true/false (is the session password protected),
         "owner": "username",
         "started": "YYYY-MM-DD HH:MM:SS" (timestamp in ISO 8601 format, UTC+0 timezone)
-        "last_active": "YYYY-MM-DD HH:MM:SS" (last refresh timestamp)
     }, ...
     ]
 
