@@ -8,7 +8,7 @@ Note. The help pages on this wiki are updated to match the current development v
 
 ## Technical guides
 
-[[Building from sources]] - how to build Drawpile from sources
+[[Building from sources]] - how to build Drawpile from sources  
 [[Translating]] - how to add new language translations to Drawpile
 
 ## Technical documentation
