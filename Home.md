@@ -6,9 +6,13 @@ If you are having problems with a drawing tablet, check out the [tablet test uti
 
 Note. The help pages on this wiki are updated to match the current development version. For help with the latest release version, visit [Drawpile's homepage](http://drawpile.net/help/)
 
+## Technical guides
+
+[[Building from sources]] - how to build Drawpile from sources
+[[Translating]] - how to add new language translations to Drawpile
+
 ## Technical documentation
 
 [[Protocol v4]] - design document for the next major protocol revision  
 [[Session listing]] - design document for a public session listing feature  
 [[Retroactive consistency]] - how the lag-free synchronization method works  
-[[Building from sources]] - how to build Drawpile from sources
