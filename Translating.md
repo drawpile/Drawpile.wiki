@@ -1,10 +1,8 @@
 This is a guide to adding or updating translations for Drawpile.
 
 Drawpile loads the translation for the current preferred language
-of the operating system. On Linux, this can be overridden by setting the LANG
-environment variable. (E.g. `LANG=fi drawpile`)
-If no translations for the selected language are available,
-the default English text will be used.
+of the operating system, or the language selected from the settings dialog (ver. 0.9.8).
+If no translations for the selected language are available, the default English text will be used.
 
 ## Installing the translation tools
 
@@ -61,8 +59,7 @@ The location of this directory depends on the platform:
 * Windows: In the same folder as the executable (usually `C:\Program files\Drawpile\`)
 * OSX: Inside the app bundle
 
-Make sure your operating system language is set to the target language (or override the LANG environment variable)
-and start Drawpile. It should now use your translation!
+Make sure your operating system language is set to the target language, or select the language explicitly from Drawpile's settings dialog and (re)start Drawpile. It should now use your translation!
 
 When you are satisfied with it, you can send the translation file (note: the **.ts** file, not the .qm file) to
 [me](https://github.com/callaa/) by e-mail or, if you have a Github account, [make a pull request](https://help.github.com/articles/using-pull-requests/).
