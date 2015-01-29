@@ -43,18 +43,16 @@ However, the server is allowed to validate Opaque messages and disconnect
 misbehaving clients if it knows the protocol version, but clients MAY NOT
 rely on this and MUST perform validation themselves.
 
-With the new message types, the protocol version scheme also changes. The new
-scheme is `X.Y.Z`, where X is the protocol major version, Y is the recording
-major and Z is the minor version. A client and server must share the X version
-to communicate, but a server can simultaneously support clients with different
-Y.Z versions. All clients in a session must share the exact version number.
-Y.Z is used as the recording version format.
+With the new message types, the protocol version scheme is updated to a
+namespaced three component (`ns:X.Y.Z`) semantic versioning scheme. The components are:
 
-Change in the X number indicates changes to Transparent messages or other
-modifications to server/client communication.
-A change in Y indicates changes to recordable messages. Change in Z means
-the protocol itself has not changed, but drawing by clients with different
-versions in the same session would not appear the same.
+ * ns - protocol namespace. The server can potentially support non-Drawpile clients.
+ * X - major version. This is incremented when the server compatability is broken (i.e. non-interoperable changes to Transparent messages)
+ * Y - minor version. This is incremented when non-control messages are changed. If a Transparent meta message is changed, both this and the major version should change.
+ * Z - patch version. No changes to the messages, but client interpretation of some of them has changed. (e.g. meaning of brush size or brush rendering algorithm changed)
+
+A server should accept any client whose major protocol version matches that of the server.
+All clients in a session should share the exact version, however.
 
 ## The new message categorization
 
@@ -65,18 +63,16 @@ versions in the same session would not appear the same.
    * Expect n more bytes
    * Graceful disconnect notification
    * Ping
-   * Session config
    * Initial snapshot
-   * Report abuse (new)
 
  * Meta (transparent)
    * User join
    * User leave
-   * Session title (must be transparent so the title can be listed in session selector)
    * Session ownership (new)
 
  * Meta (opaque)
-   * Chat (server message separated to its own message type)
+   * RecordedChat (server message separated to its own message type)
+   * General ACL (new)
    * Layer ACL
    * User ACL (new)
    * Interval
@@ -86,7 +82,9 @@ versions in the same session would not appear the same.
  * Command
    * No changes
 
-In the previous version, the message type identified whether they belong to Meta or Command types. In the new version, the server cares only whether a message is Transparent or Opaque, while the client is still more interested in the Meta/Command division.
+In the previous version, the message type identified whether they belong to Meta or Command types.
+In the new version, the server cares only whether a message is Transparent or Opaque,
+while the client is still more interested in the Meta/Command division.
 
 As before, the range of type numbers is 0..255:
 
@@ -104,6 +102,8 @@ The following old commands are removed:
  * Login handshake: replaced by Server Message command
  * User Attributes: replaced by User ACL and Session ownership.
    Immutable flags (such as Mod and Auth) are moved to Join message.
+ * Session config: replaced by Server Message and General ACL messages
+ * Session title: replaced by the same Server Message as session config
 
 In the new protocol, the Snapshot message may only be used during
 session initialization. Previously, a new snapshot could be constructed
@@ -134,6 +134,10 @@ byte (which is always zero during login) as the first byte of the message payloa
 Since the login payload is a UTF-8 encoded string, the zero byte will cause the
 string to be interpreted as zero length. The client will display a
 "unsupported server" message and disconnect.
+Likewise, when a v4 client connects to an old server, the first byte of the hello
+message will be interpreted as the context ID (which is ignored at this point.)
+Since the old hello message is not a valid JSON document, the new client will also
+disconnect and show an error message.
 
 ## Access controls
 
@@ -145,7 +149,7 @@ However, now that the command data is opaque and the server no longer tracks
 the session state, locking must be performed on the client side.
 
 This is accomplished by an ACL filter that sits between the network client and
-the state tracker. The filter maintains its own state (general user locks and
+the local session history. The filter maintains its own state (general user locks and
 layer ACLs) and drops incoming messages from locked users or that target locked
 layers.
 
@@ -164,13 +168,35 @@ to the server using the *Report abuse* message. How the server responds is
 up to the implementation, but typically it should kick users reported 
 by the majority of session participants.
 
+The ACL related meta messages in the new protocol are:
+
+ * User ACL: set user specific locks (list of locked users)
+ * Layer ACL: set layer specific locks (layer general lock and exclusive access)
+ * General ACL: set lock settings related to whole session
+   * Session wide lock (locks everyone, owners included)
+   * Default lock bit (are new users locked by default)
+   * Layer control lock (limit layer creation/deletion/etc. to owners)
+
+
 ## Semi-trusted server
 
-Since the server does not need to know about the content of opaque messages,
-they can be encrypted. The server will naturally know something about the session, such as who participated in it and how much, hence semi-trusted.
+The division of the protocol to Transparent and Opaque parts makes it possible
+to encrypt the opaque messages, as the server does not need to be able to
+parse them. This makes it possible to implement servers where the administrator
+cannot access the session content. Metadata, such as the users who were logged
+in and how much they participated, cannot be protected, hence semi-trusted.
 
 This functionality is out of scope for this document, but the protocol should be
 designed to accomodate this feature.
+
+Design constraints:
+
+ * Only opaque messages can be encrypted
+ * Can be used with or without TLS
+ * Server cannot drop encrypted messages, since many/most encryption modes do not tolerate it
+ * Server must be able to relay crypto setup info during login
+ * Direct chat is not encrypted and should not be used in this mode
+ * New message type for crypto initialization?
 
 ## Changed messages
 
@@ -183,7 +209,7 @@ from the previous protocol version.
 The server message replaces both the login message type and the *OPCMD* type Chat messages.
 Server messages are now JSON encoded.
 
-Messages sent by the client typically take this form:
+Messages sent by the client should always take the form:
 
     {
         "cmd": "command name",
@@ -193,7 +219,8 @@ Messages sent by the client typically take this form:
 
 The args is a list of positional arguments and kwargs is a map of named arguments. Both are optional.
 
-The typical form for messages sent by the server is:
+Messages sent by the server should always contain the attribute `type`.
+The form varies by type, but is typically like this:
 
     {
         "type": "message",
@@ -204,9 +231,12 @@ The typical form for messages sent by the server is:
 Possible types are:
 
  * **message**: a generic message (typically shown in the chat window)
+ * **chat**: off-the-record chat message
  * **alert**: an alert type message (typically shown in the alert popup balloon)
  * **error**: an error message (in response to a command)
  * **result**: output of a successfull command
+ * **sessionconf**: session settings update (see more below)
+ * **login**: login handshake message
 
 ### Login
 
@@ -215,6 +245,7 @@ The login messages are fairly straightforward conversions of the old login messa
 For example, session list is updated with:
 
     {
+        "type": "login",
         "title": "server title",
         "update_sessions": [
         {
@@ -225,7 +256,8 @@ For example, session list is updated with:
             "title": "title",
             "password": true,
             "closed": true,
-            "persistent": true
+            "persistent": true,
+            "encryption": { ... encryption settings ... }
         }, ...
         ],
         "remove_sessions": ["id 1", "id 2", ...]
@@ -240,7 +272,8 @@ To host a new session, the client sends:
             "protocol": "protocol version",
             "user_id": desired user ID (1-255),
             "password": "session password" (optional),
-            "host_password: "hosting password" (if needed)
+            "host_password: "hosting password" (if needed),
+			"encryption": { ... encryption settings ... }
         }
     }
 
@@ -257,26 +290,14 @@ And to join a session:
 The response to a successful host/join command is:
 
     {
-        "status": "joined",
-        "session": "session ID",
-        "user": user ID (1-255)
+        "type": "login",
+        "join": {
+            "id": "session ID",
+            "user": user ID (1-255)
+        }
     }
 
-### Report abuse
-
-This is a new command. It is used to report misbehaving clients to the server.
-
-Since the majority of message types are now opaque, the server cannot identify clients
-who are spewing garbage. Upon receiving invalid data, or an excessive amount of commands
-despite being locked, a client should report the culprit to the server.
-
-Some initial ideas:
-
- * Quorum: majority of clients must report abuse before action is taken
- * Operator immunity: prevent use of abuse report to take over sessions
- * Weighted votes: should operators' report be worth more than one vote?
- * Is this needed at all? Operators can kick users directly.
- * Perhaps useful for autobanning repeat offenders?
+In case of error, a `type: error` message is sent.
 
 ### Session ownership
 
@@ -290,4 +311,76 @@ The new operator list replaces the existing one.
 The SO message is accepted only if it is sent by another session owner, or the server itself.
 Since this message is in the Transparent part of the protocol, the server should drop SO
 messages from users who are not operators.
+
+### Session config
+
+Server message replaces the old SessionConf and SessionTitle messages. When sent by the client,
+the message format is:
+
+    {
+        "cmd": "sessionconf",
+        "kwargs": {
+            "closed": bool,
+            "persistent": bool,
+            "preservechat": bool,
+            "title": string
+        }
+    }
+
+The keyword arguments are optional. Omitted settings will not be changed.
+Note. The session lock bits were moved to the General ACL message.
+The sessionconf message contains only information relevant to the server
+and, unlike ACL messages, should not affect the interpretation or filtering
+of other messages on the client side. E.g. changing the "closed" flag will
+not have any effect on the current users, but will determine whether or not
+the server will let new users in.
+
+When session settings change, the server will send a message:
+
+    {
+        "type": "sessionconf",
+        "config": {
+            (same properties as in sessionconf.kwargs)
+        }
+    }
+
+### Chat
+
+In the old protocol, chat messages could be send in two modes: direct
+(off-the-record) or recorded. In direct mode, the message was resent by the server
+directly to all current session participants and not stored in the session history.
+In recorded mode, the message was added to the session history like every other command.
+In protocol v4, the opaque/transparent distinction complicates things.
+There are two solutions:
+
+ * Separate messages for direct (transparent) and recorded (opaque) chat
+ * Single transparent chat messages with flag that determines its type
+
+The problem with the latter approach is that transparent messages cannot be encrypted,
+and the content of the chat is very much something that should be encrypted. This also
+means that direct chat cannot (or should not) be used in encrypted mode.
+
+In the new protocol, the first approach is used. Direct chat messages are sent
+using the server message command.
+
+Sending a direct message:
+
+    {
+        "cmd": "chat",
+        "args": ["chat message content"],
+        "kwargs": { ... extra options for clients ... }
+    }
+
+The server redistributes the message:
+
+    {
+        "type": "chat",
+        "user": user ID,
+        "message": "chat message",
+        "options": { ... kwargs content ... }
+    }
+
+The session config setting "preservechat" selects whether clients should send a direct
+or recorded chat message *by default*. In encrypted mode, clients should always default
+to recorded messages, or even disable direct message sending entirely.
 
