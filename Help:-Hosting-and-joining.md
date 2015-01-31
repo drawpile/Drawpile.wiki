@@ -2,23 +2,31 @@
 
 To host a drawing session, select the *Host* item from the *Session* menu.
 
-[[screenshot_hostdialog.png|align=center]]
+[[screenshots/hostdialog.png|align=center]]
 
 The session title and password are optional. The title, if set, is shown in the program title bar during the session. If no password is set, any client may join the session.
 
-By default, Drawpile starts the built-in server for the session with some reasonable default settings. If you want to host the session on a dedicated server, go to the *Advanced* tab.
+The session *ID* will be part of the full session URL. If left blank, the server will generate a random ID.
 
-[[screenshot_hostdialog_advanced.png|align=center]]
+The session can be hosted locally on the built-in server or on a remote dedicated server. If the remote server is running on a port other than the default (27750), include the port in the address as well. (E.g. `192.168.1.10:1234`)
 
-To use a [[dedicated server|Help: Dedicated server]], select *Host on a remote server* and enter the address of the server. If the server is not running on the default port, include the port as well. (E.g.: 192.168.1.10<b>:4567</b>)
+[[screenshots/hostdialog_settings.png|align=center]]
 
-A dedicated server may support *persistent sessions*. Normally, the session is removed from the server as soon as the last user leaves it, but a persistent session will remain open for new users to join even after it has become vacant.
+The *Settings* tab contains various session settings that you usually don't need to change every time you host a session. All of these settings can be changed afterwards.
 
-Press *Host* to start the session.
+When *Allow drawing by default* is not checked, users who log in to the session will be automatically locked. This is useful when hosting a livestream style session where most or all participants are just spectating.
+
+If *lock layer controls* is checked, only session operators are allowed to modify the layer stack (create, delete,reorder or rename layers.)
+
+Dedicated servers may support *persistent sessions*. Normally, the session is removed from the server as soon as the last user leaves it, but a persistent session will remain open for new users to join even after it has become vacant.
+
+Checking *preserve chat* makes chat messages part of the session history. This means users joining later will be able to see what was said before they logged in. See the [[Chat|Help: Chat]] page for details.
+
+Press **Host** to start the session.
 
 Next, you need to let your friends know the host address. The address is shown in the status bar:
 
-[[screenshot_netstatus.png]]
+[[screenshots/netstatus.png]]
 
 Right click to copy the address to the clipboard. Note that the builtin server typically uses the default port (27750), but if that is not available, a random port is chosen. If a non-default port is used, it is included in the address. (E.g. 192.168.1.10:27751) Instead of just the server address, you can also copy the whole URL of the active session. This is useful when hosting on a dedicated server with multiple simultaneous sessions.
 
@@ -42,16 +50,18 @@ If you have a local firewall (Windows firewall, Comodo, McAfee, F-secure, etc.),
 
 When hosting from behind a NAT, the address in the status bar is your private network address. For people from the outside Internet to join your session, you need to give out your public IP address. Drawpile 0.7.2 can look up your externally visible IP address automatically using ipecho.net service.
 
-[[screenshot_netstatus_ctxmenu.png]]
+[[screenshots/netstatus_ctx.png]]
 
 Right click on the address and select "Get externally visible IP address" to replace the internal address with the public one.
 
 ## Joining a drawing session
 
-[[screenshot_joindialog.png|align=right|float]]
+[[screenshots/joindialog.png|align=right|float]]
 
-To join a session, select the *Join* item from the *Session* menu.
+To join a session, select the *Join* action from the *Session* menu.
 
 Enter the address given by the hosting user and your username, then click Join. If the server is running on a port other than the default (27750), the port number should be included in the address.
+
+Checking the *record session* box will automatically start recording. The recording will be placed in the *My documents* (or equivalent) folder.
 
 It may take some time to get up to speed with the session. If you start drawing and your strokes disappear, it is probably because you haven't caught up yet. The strokes will reappear once the whole session has been synchronized.
