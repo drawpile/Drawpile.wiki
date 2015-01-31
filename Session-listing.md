@@ -52,7 +52,8 @@ Returns (200 OK):
         "api_name": "drawpile-session-list",
         "version": "1.0",
         "name": "listing name",
-        "description": "listing description"
+        "description": "listing description",
+        "favicon": "favicon URL" (optional)
     }
 
 When a list is added to Drawpile, it makes a request to this URL to make
