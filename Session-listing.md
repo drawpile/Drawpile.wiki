@@ -14,30 +14,19 @@ There are three parts to the feature:
 * **Host** is the Drawpile server where the session is running
 * **Client** is the API consumer (which can be either a Drawpile Client or Server)
 
-## Announcing sessions
+## Client
 
-Mockup of the host dialog:
-
-[[announce-mockup.png|align=center]]
-
-To announce the session, the user checks the *Announce at* checkbox and selects the list at which the announcement is made from the dropdown box.
-
-More lists can be added from the settings dialog. A list definition consists of two parts: the name which is shown in the dropdown and the API URL.
-
-When the session is started, the client will make a HTTP request to the API to make the announcement. The request is repeated every few minutes to indicate the session is still ongoing, and also when information such as the session title or number of logged in users changes.
+When a session is started, the client will make a HTTP request to the API to make the announcement. The request is repeated every few minutes to indicate the session is still ongoing, and also when information such as the session title or number of logged in users changes.
 
 Note. In this case, *client* refers to the announcer API consumer, which is (or may be) implemented in the Drawpile server, rather than the client application.
 
-## Joining sessions
+When joining a session, the client application makes a call to the listing API
+to get a list of available sessions. The listing can be filtered by protocol version and other search parameters.
 
-[[sessionfinder-mockup.png|align=center]]
-
-Clicking on a button in the Join dialog pops up the session finder dialog (mockup above), which fetches
-listings from the selected server.
 
 ## Server API
 
-The API returns JSON encoded responses and all POST and PUT requests must
+The API returns JSON encoded responses. All POST and PUT requests must
 have the content type `application/json`.
 
 The given URLs are relative to the API root URL, which is server specific.
@@ -155,7 +144,7 @@ The request body:
     {
         "title": "new title",
         "users": new user count,
-        "password": is a password required,
+        "password": is a password required (true/false),
         "owner": "session owner's name"
     }
 
