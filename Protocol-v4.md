@@ -65,6 +65,7 @@ All clients in a session should share the exact version, however.
    * User join
    * User leave
    * Session ownership (new)
+   * Session title change
 
  * Meta (opaque)
    * RecordedChat (server message separated to its own message type)
@@ -99,7 +100,6 @@ The following old commands are removed:
  * User Attributes: replaced by User ACL and Session ownership.
    Immutable flags (such as Mod and Auth) are moved to Join message.
  * Session config: replaced by Server Message and General ACL messages
- * Session title: replaced by the same Server Message as session config
  * Session snapshotting (reinitialization)
 
 In the new protocol, the Snapshot message is removed in favor of simpler
