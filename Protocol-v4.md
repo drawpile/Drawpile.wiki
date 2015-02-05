@@ -1,6 +1,3 @@
-Protocol v. 4
--------------
-
 This is a design/brainstorming document for the third redesign of the Drawpile protocol. Implementation is tentatively slated for Drawpile 2.0 or later.
 The goals of this redesign are:
 
@@ -63,7 +60,6 @@ All clients in a session should share the exact version, however.
    * Expect n more bytes
    * Graceful disconnect notification
    * Ping
-   * Initial snapshot
 
  * Meta (transparent)
    * User join
@@ -104,10 +100,11 @@ The following old commands are removed:
    Immutable flags (such as Mod and Auth) are moved to Join message.
  * Session config: replaced by Server Message and General ACL messages
  * Session title: replaced by the same Server Message as session config
+ * Session snapshotting (reinitialization)
 
-In the new protocol, the Snapshot message may only be used during
+In the new protocol, the Snapshot message is removed in favor of simpler
 session initialization. Previously, a new snapshot could be constructed
-at any time. The value added by this feature is dubious while the increased
+at any time. However, the value added by this feature is dubious while the increased
 complexity to support it is obvious. Perhaps the biggest burden imposed by
 this feature is the requirement to track undo history to prevent
 undos that cross snapshot points. This is no longer even possible with
@@ -127,7 +124,8 @@ To this end, the context ID is moved to the message envelope:
     };
 
 As before, ID 0 is reserved for the server itself and clients that have
-not yet joined a session.
+not yet joined a session. Additionally, ID 255 is reserved for spectator
+mode clients. (Future feature.)
 
 When a pre-v4 client connects to a server, it will interpret the new contextId
 byte (which is always zero during login) as the first byte of the message payload.
@@ -177,6 +175,14 @@ The ACL related meta messages in the new protocol are:
    * Default lock bit (are new users locked by default)
    * Layer control lock (limit layer creation/deletion/etc. to owners)
 
+Clients should default to most permissive settings. If no ACL messages are
+sent, everyone is allowed to draw on everything as well as modify layers
+and resize the canvas.
+
+When the hosting user uploads the initial session state, the commands have
+already been filtered by the client's ACL filter. ACL change commands should
+not be included, except at the very end to set the configured settings.
+
 
 ## Semi-trusted server
 
@@ -186,8 +192,7 @@ parse them. This makes it possible to implement servers where the administrator
 cannot access the session content. Metadata, such as the users who were logged
 in and how much they participated, cannot be protected, hence semi-trusted.
 
-This functionality is out of scope for this document, but the protocol should be
-designed to accomodate this feature.
+This feature is defined on the [[Session encryption]] page.
 
 Design constraints:
 
@@ -207,7 +212,7 @@ from the previous protocol version.
 ### Server message
 
 The server message replaces both the login message type and the *OPCMD* type Chat messages.
-Server messages are now JSON encoded.
+Server messages are now UTF-8 encoded JSON documents.
 
 Messages sent by the client should always take the form:
 
@@ -270,7 +275,7 @@ To host a new session, the client sends:
         "kwargs": {
             "id": "custom session ID" (optional),
             "protocol": "protocol version",
-            "user_id": desired user ID (1-255),
+            "user_id": desired user ID (1-254),
             "password": "session password" (optional),
             "host_password: "hosting password" (if needed),
 			"encryption": { ... encryption settings ... }
@@ -299,6 +304,39 @@ The response to a successful host/join command is:
 
 In case of error, a `type: error` message is sent.
 
+### Session initialization
+
+Previously, the hosting client would send out the initial session state concurrently
+using Snapshot messages. However, this will not work in the new protocol, since
+we want to ensure that all Opaque messages sent by a client end up in the session
+history in the same order. (This is to make session encryption easier.)
+
+Since session reinitialization is no longer supported, we can do away with the Snapshot
+message all together. Instead, a fresh session starts out in a special initialization state.
+In this state, only the first user (the hosting user) may send commands. If any other
+user joins while initialization is incomplete, their messages will be held in a buffer
+until the session is ready.
+
+During initialization, context IDs are not enforced for the hosting user, since
+they may be uploading a previously recorded session. Once the initial data has
+been uploaded, the hosting user will inform the server with a server command message:
+
+    {
+        "cmd": "init-complete"
+    }
+
+After this, any buffered commands will be added to the history and context IDs
+will be enforced for all users.
+
+Note that clients later connecting will not be able to distinguish initialization
+commands from live session commands. Therefore, setting the sessions access controls
+should be done at the very end of the initialization and initialization commands
+(if inherited from a previous session) should be pre-filtered. The Session Owner
+Change command should not be used during initialization.
+
+Session initialization may contain UserJoin messages for context IDs other than the
+hosting user. Once initialization is complete, the server should generate Logout messages for all non-existent users.
+
 ### Session ownership
 
 Previously, session ownership/operator status was assigned with the User Attributes command,
@@ -306,11 +344,14 @@ which is now removed.
 
 The payload of the SO message is a list of context IDs. The list implicitly
 contains the ID of the user sending the message (i.e. users cannot deop themselves)
-The new operator list replaces the existing one.
+The new operator list replaces the existing one. List items referencing nonexistent
+users are silently ignored. (Such errors can happen when a user logs out at the same
+time they are granted ownership.)
 
-The SO message is accepted only if it is sent by another session owner, or the server itself.
-Since this message is in the Transparent part of the protocol, the server should drop SO
-messages from users who are not operators.
+The SO message may only be sent by a session owner or the server itself.
+Since this is a Transparent message directly related to a concept the server is
+aware of, the server is in charge of filtering it. Thus, the client ACL filter
+may accept all SO messages sent by the server.
 
 ### Session config
 
