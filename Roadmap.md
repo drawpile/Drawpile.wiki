@@ -23,7 +23,7 @@ Version 1.0.0:
 
 ## Unsorted TODO list
 
-* Pasted image rotation
+* <del>Pasted image rotation</del>
 
 ## Feature brainstorming
 
