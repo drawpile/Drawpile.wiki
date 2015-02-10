@@ -8,6 +8,10 @@ The session title and password are optional. The title, if set, is shown in the 
 
 The session *ID* will be part of the full session URL. If left blank, the server will generate a random ID.
 
+If *Announce at* is checked, drawpile will send the session URL to the selected listing
+server where it will be visible to the public. Use this only if you are hosting
+a session open to everyone (or use a private listing server.)
+
 The session can be hosted locally on the built-in server or on a remote dedicated server. If the remote server is running on a port other than the default (27750), include the port in the address as well. (E.g. `192.168.1.10:1234`)
 
 [[screenshots/hostdialog_settings.png|align=center]]
@@ -63,5 +67,7 @@ To join a session, select the *Join* action from the *Session* menu.
 Enter the address given by the hosting user and your username, then click Join. If the server is running on a port other than the default (27750), the port number should be included in the address.
 
 Checking the *record session* box will automatically start recording. The recording will be placed in the *My documents* (or equivalent) folder.
+
+Press *Find* to browse public sessions listed via the *announce* feature.
 
 It may take some time to get up to speed with the session. If you start drawing and your strokes disappear, it is probably because you haven't caught up yet. The strokes will reappear once the whole session has been synchronized.
