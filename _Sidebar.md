@@ -13,4 +13,5 @@
 * [[Dedicated server|Help: Dedicated server]]
 * [[Security|Help: Security]]
 * [[Chat|Help: Chat]]
+* [[Animation|Help: Animation]]
 * [[Troubleshooting]]
