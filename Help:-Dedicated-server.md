@@ -5,11 +5,12 @@ The Drawpile client has a builtin server for quickly hosting drawing sessions, b
 * Sessions that can be joined again even after every user has left
 * Systemd socket activation support
 * SSL support
+* Access controls
 
 Typical use cases for running the dedicated server instead of using the built-in are:
 
 * Home network is behind a NAT firewall
-* A public/semi public server for a group of users
+* A public or private server for a group of users
 * Hosting long running sessions
 
 ## Starting from the command line
@@ -53,11 +54,40 @@ Normally, a session is automatically deleted after the last user logs out. Runni
 
 To prevent old sessions from piling up, it is a good idea to use the `--expire` option. Setting this option will cause vacant sessions to be deleted after the given time. For example, `--expire 12h` or `--expire 0.5d` will set the expiration time to 12 hours.
 
-## Authenticated users
+## Access controls
+
+### User authentication
 
 Since version 0.9.2, Drawpile supports password protected usernames. There are two login types: guest and authenticated. If an entry in the userfile exists for a given username, a password is needed to log in as that user. Identified users can be granted special privileges, such as the right to host sessions. A user can also be flagged as a moderator, which gives them a permanent session operator status and allows access to closed and password protected sessions.
 
 The server can potentially support a number of authentication back ends, but currently only a userfile based one is implemented. See `doc/logins.md` for more information about authenticated logins.
+
+To use the file based authentication backend, use the `--userfile` command line parameter to select the file containing the usernames. You can use the included `usertool.py` script to manage the user file. The file is automatically reloaded when it is changed, so there is no need to restart the server after making changes.
+
+
+### IP ban list
+
+Clients can be blocked on an IP address or subnet basis with a banlist file. Use the `--banlist` parameter to set it. As with `--userfile`, the file will be automatically reloaded. The file format is simple:
+
+    # Lines starting with '#' are comments
+    # Ban individual addresses:
+    192.168.1.1
+    ::1
+    
+    # Ban by subnet
+    192.168.1.1/24
+    ::1/64
+
+### Session announcement server whitelist
+
+By default, users can have the server make session announcemnets at any server. A whitelist file can be set with `--announce-whitelist`.
+
+The whitelist file consists of regular expressions:
+
+    # Limit API calls to URLs ending with /listing/
+    ^https?://.*/listing/$
+
+Use a blank whitelist file to disable session announcement.
 
 ## Recording sessions
 
