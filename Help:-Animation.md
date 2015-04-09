@@ -12,7 +12,8 @@ To make working with individual frames easier, special layer view modes can be u
 
 * Solo: show only the selected layer
 * Solo + BG: show only the selected layer and the background (bottom) layer
-
+* Onionskin: show selected layer plus a few layers from below with decreasing opacity
+* Onionskin + BG: like regular onionskin, but background layer is shown with full opacity
 
 ### Feature TODO list
 
