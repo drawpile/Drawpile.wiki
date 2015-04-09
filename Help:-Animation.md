@@ -16,8 +16,8 @@ To make working with individual frames easier, special layer view modes can be u
 
 ### Feature TODO list
 
-* Onionskin layer view mode: show current layer and neighbouring layers with decreasing opacity
-* Export layers as animation. This feature will re-use the recording video exporter, but will compile the video from the image layers.
+* <del>Onionskin layer view mode: show current layer and neighbouring layers with decreasing opacity</del>
+* <del>Export layers as animation. This feature will re-use the recording video exporter, but will compile the video from the image layers.</del>
 * Animation preview window
 * Select next/previous layer shortcuts
 * Animated GIF export. Useful for small animations. This feature will be usable with session recordings too.
