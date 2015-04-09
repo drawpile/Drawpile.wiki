@@ -11,6 +11,7 @@ For this reason, Drawpile does not have support for frames as first-class concep
 To make working with individual frames easier, special layer view modes can be used:
 
 * Solo: show only the selected layer
+* Solo + BG: show only the selected layer and the background (bottom) layer
 
 
 ### Feature TODO list
