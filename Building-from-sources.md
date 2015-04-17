@@ -20,6 +20,28 @@ Install Qt Creator and the latest Qt version using the online installer from [qt
 
 Install Xcode and Xcode command line tools to get the C++ compiler. Install cmake (e.g. from [MacPorts](http://macports.org))
 
+Download the source code to the latest [KF5 frameworks](http://download.kde.org/stable/frameworks/).
+
+`$QTPATH` is the path to the Qt installation, e.g. `QTPATH=~/Qt/5.4/clang_64`.
+
+First, install `extra-cmake-modules`:
+
+    $ tar xfvz extra-cmake-modules-5.9.0.tar.xz
+    $ cd extra-cmake-modules-5.9.0
+    $ cmake -DCMAKE_INSTALL_PREFIX=$QTPATH
+    $ make
+    $ make install
+
+Next, install `karchive`:
+
+    $ tar xfvz karchive-5.9.0.tar.xz
+    $ cd karchive-5.9.0
+    $ mkdir build
+    $ cd build
+    $ cmake .. -DCMAKE_INSTALL_PREFIX=$QTPATH -DCMAKE_INSTALL_PREFIX=$QTPATH
+    $ make
+    $ make install
+
 ## Compiling
 
 ### Linux
