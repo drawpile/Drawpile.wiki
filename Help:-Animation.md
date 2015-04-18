@@ -11,16 +11,20 @@ For this reason, Drawpile does not have support for frames as first-class concep
 To make working with individual frames easier, special layer view modes can be used:
 
 * Solo: show only the selected layer
-* Solo + BG: show only the selected layer and the background (bottom) layer
-* Onionskin: show selected layer plus a few layers from below with decreasing opacity
-* Onionskin + BG: like regular onionskin, but background layer is shown with full opacity
+* Onionskin: show selected layer plus a few layers from above and below with decreasing opacity. Layers above will be tinted blue and those below red.
+
+Both Solo and Onionskin modes will use the bottom-most layer as the background if "use
+background layer" option is enabled in the preferences.
+
+### Animation preview
+
+Select the *Flipbook* item from the *View* menu to open the animation preview window.
+
+When "Use background layer" is checked, the bottom-most layer is treated as the background
+for the animation rather than a frame.
 
 ### Feature TODO list
 
-* <del>Onionskin layer view mode: show current layer and neighbouring layers with decreasing opacity</del>
-* <del>Export layers as animation. This feature will re-use the recording video exporter, but will compile the video from the image layers.</del>
-* Animation preview window
-* Select next/previous layer shortcuts
 * Animated GIF export. Useful for small animations. This feature will be usable with session recordings too.
 
 See also issue [#180](/callaa/Drawpile/issues/180) for more ideas.
