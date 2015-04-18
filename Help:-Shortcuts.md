@@ -33,3 +33,5 @@ All the menu and action button shortcuts can be customized. Go to _Edit/Preferen
 **Temporary tool switching**: Hold down tool (or tool slot) shortcut key to temporarily switch to that tool. Once the key is released, the previous tool will be automatically reselected. (Note: this only works with single key tool shortcuts, so `E` will work but `Shift+E` will not)
 
 **Show/hide chat**: Press `Alt+C` (customizable)
+
+**Switch layers**: Quickly switch to the layer above or below with `Ctrl+Up` and `Ctrl+Down` (customizable)
