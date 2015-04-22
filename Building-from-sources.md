@@ -1,21 +1,48 @@
-## Dependencies
+## Installing dependencies
 
 To compile the client, you will need:
 
 * Qt 5 development libraries
 * KF5 KArchive (bundled, but use external library if available)
+* KF5 KDNSSD (optional)
 * QtColorPicker (bundled, but use external library if available)
 * cmake
-* g++
+* g++ or clang
 
-### Arch Linux
+### Linux
 
-Install the dependencies with `pacman -S qt5-base cmake gcc karchive`
+Install the dependencies using the distribution's package manager:
+
+* Arch Linux: `pacman -S qt5-base cmake gcc karchive kdnssd`
 
 ### Windows
 
-Install Qt Creator and the latest Qt version using the online installer from [qt.io](http://qt.io).
+First:
 
+* Install Qt Creator and the latest Qt version using the online installer from [qt.io](http://qt.io).
+* Install [cmake](http://www.cmake.org/).
+* Include gcc and cmake binary directories in your PATH environment variable.
+
+Next, download the source code to the latest [KF5 frameworks](http://download.kde.org/stable/frameworks/).
+
+Unpack cmake-extra-modules, open the command prompt and execute:
+
+    cd (path to ecm)
+    cmake .. -DCMAKE_INSTALL_PREFIX=$QTPATH -G "MinGW Makefiles"
+    mingw32-make install
+
+After installing ecm, you can build karchive:
+
+    cd (path to karchive)
+    mkdir build
+    cd build
+    cmake .. -DCMAKE_INSTALL_PREFIX=$QTPATH -DCMAKE_PREFIX_PATH=$QTPATH -G "MinGW Makefiles" -DZLIB_LIBRARY:FILEPATH=$QTPATH\lib\libz.a -DZLIB_INCLUDE_DIR:PATH=$QTPATH\include
+    mingw32-make
+    mingw32-make install
+
+(Replace `$QTPATH` with the path to the Qt MinGW installation, e.g. `C:\Qt\5.4\mingw491_32`.)
+
+TODO: building DNSSD
 ### OSX
 
 Install Xcode and Xcode command line tools to get the C++ compiler. Install cmake (e.g. from [MacPorts](http://macports.org))
@@ -42,7 +69,9 @@ Next, install `karchive`:
     $ make
     $ make install
 
-## Compiling
+KDNSSD is installed in the same way as KArchive.
+
+## Building Drawpile
 
 ### Linux
 
@@ -56,10 +85,6 @@ Create a build directory and run cmake there:
 ### Windows
 
 Open the root CMakeLists.txt file with QtCreator and press build.
-
-If cmake complains about missing zlib, you need to set the zlib path explicitly:
-
-    -DZLIB_LIBRARY:FILEPATH="C:\Qt\Tools\mingw48_32\lib\libz.a" -DZLIB_INCLUDE_DIR:PATH="C:\Qt\Tools\mingw48_32\include"
 
 ### OSX
 
