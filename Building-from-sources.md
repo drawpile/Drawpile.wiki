@@ -25,11 +25,15 @@ First:
 
 Next, download the source code to the latest [KF5 frameworks](http://download.kde.org/stable/frameworks/).
 
+#### cmake-extra-modules
+
 Unpack cmake-extra-modules, open the command prompt and execute:
 
     cd (path to ecm)
     cmake .. -DCMAKE_INSTALL_PREFIX=$QTPATH -G "MinGW Makefiles"
     mingw32-make install
+
+#### karchive
 
 After installing ecm, you can build karchive:
 
@@ -41,8 +45,65 @@ After installing ecm, you can build karchive:
     mingw32-make install
 
 (Replace `$QTPATH` with the path to the Qt MinGW installation, e.g. `C:\Qt\5.4\mingw491_32`.)
+When deploying, remember to copy the libkarchive DLL from the build/bin directory to Drawpile's folder!
 
-TODO: building DNSSD
+#### KDNSSD
+
+(This one is optional. If left out, the local server discovery feature will not be enabled.)
+
+Install [Bonjour SDK for Windows](https://developer.apple.com/bonjour/index.html)
+
+First, we must convert the MSVC library to a GCC compatible one. These instructions are
+based on the answer to this stackoverflow question: http://stackoverflow.com/questions/4341179/adding-bonjour-dns-sd-h-library-to-qt-in-windows
+
+You need the `reimp` command, which is part of [MinGW utils](http://sourceforge.net/projects/mingw/files/MinGW/Extension/mingw-utils/)
+(Note. Version 0.4-1 gave me a "invalid or corrupt import library error" but 0.3 version worked.
+This one also seems to work: http://sourceforge.net/projects/delugebuilds/files/utilities/mingw-utils/)
+
+You need the following files: dnssd.lib (from Bonjour SDK\Lib\Win32), dnssd.dll (from c:\windows\system32) and
+dnssd.h (from Bonjour SDK\include)
+
+Copy the libraries to somewhere where you have write access and run:
+
+    reimp dnssd.lib
+
+This will produce a file named `DLLStub.obj`. Next, run:
+
+    gendef dnssd.dll
+
+Assemble the .a file:
+
+    dlltool -k -d dnssd.def -l libdns_sd.a
+
+Copy `libdns_sd.a` to MinGW's library path (e.g. your Qt installation's lib directory.)
+
+Before compiling KDNSSD, the following changes must be made:
+
+    src/mdnssd-remoteservice.cpp:  replace #include <netinet/in.h> with #include <Winsock2.h>
+                                   add DNSSD_API to domain_callback declaration
+    
+    src/mdnssd-publicservice.cpp:  replace #include <netinet/in.h> with #include <Winsock2.h>
+                                   add DNSSD_API to publish_callback declaration
+    
+    src/mdnssd-servicebrowser.cpp: add DNSSD_API to query_callback declaration
+    
+    src/CMakeLists.txt:            add ws2_32 to target_link_libraries
+
+Build KDNSSD
+
+    mkdir build
+    cd build
+    cmake .. -DCMAKE_BUILD_PREFIX=$QTPATH -DCMAKE_PREFIX=$QTPATH -DDNSSD_INCLUDE_DIR=$BONJOURSDK_INCLUDE_DIR
+    mingw32-make
+    mingw32-make install
+
+(Replace `$BONJOURSDK_INCLUDE_DIR` with the path to the `include` directory of the Bonjour SDK installation.)
+
+For some reason, cmake complains about missing `DNSServiceRefDeallocate`. I haven't yet figured out how to
+fix it properly, but you can bypass it by taking out the `DNSSD_FUNCTION_FOUND` check from `FindDNSSD.cmake`
+
+As with karchive, remember to copy the DLL file from build/bin to the deployment folder!
+
 ### OSX
 
 Install Xcode and Xcode command line tools to get the C++ compiler. Install cmake (e.g. from [MacPorts](http://macports.org))
