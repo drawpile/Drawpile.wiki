@@ -23,8 +23,4 @@ Select the *Flipbook* item from the *View* menu to open the animation preview wi
 When "Use background layer" is checked, the bottom-most layer is treated as the background
 for the animation rather than a frame.
 
-### Feature TODO list
-
-* Animated GIF export. Useful for small animations. This feature will be usable with session recordings too.
-
 See also issue [#180](/callaa/Drawpile/issues/180) for more ideas.
