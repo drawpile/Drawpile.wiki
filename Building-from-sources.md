@@ -14,6 +14,7 @@ To compile the client, you will need:
 Install the dependencies using the distribution's package manager:
 
 * Arch Linux: `pacman -S qt5-base cmake gcc karchive kdnssd`
+* Debian: `apt-get install qt5base-dev cmake gcc g++` (note. karchive and kdnssd are not package in debian 8 stable)
 
 ### Windows
 
