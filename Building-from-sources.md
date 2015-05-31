@@ -133,6 +133,12 @@ Next, install `karchive`:
 
 KDNSSD is installed in the same way as KArchive.
 
+Download [GIFLIB](http://sourceforge.net/projects/giflib/) sources and compile:
+
+    $ ./configure --prefix=$QTPATH
+    $ make
+    $ make install
+
 ## Building Drawpile
 
 ### Linux
