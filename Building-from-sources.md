@@ -5,6 +5,7 @@ To compile the client, you will need:
 * Qt 5 development libraries
 * KF5 KArchive (bundled, but use external library if available)
 * KF5 KDNSSD (optional)
+* GIFLIB (optional)
 * QtColorPicker (bundled, but use external library if available)
 * cmake
 * g++ or clang
