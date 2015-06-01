@@ -1,35 +1,66 @@
-## Installing dependencies
+## Building Drawpile
 
 To compile the client, you will need:
 
-* Qt 5 development libraries
-* KF5 KArchive (bundled, but use external library if available)
-* KF5 KDNSSD (optional)
+* [Qt 5](http://qt.io) development libraries
+* These [KDE Frameworks 5](http://download.kde.org/stable/frameworks/) libraries:
+   * KArchive (bundled, but use external library if possible)
+   * KF5 KDNSSD (optional)
 * [GIFLIB](http://sourceforge.net/projects/giflib/) (optional)
-* QtColorPicker (bundled, but use external library if available)
-* cmake
+* [QtColorPicker](https://github.com/mbasaglia/Qt-Color-Picker) (bundled, but external library is used if available)
+* [cmake](http://www.cmake.org/)
 * g++ or clang
 
-### Linux
+
+After the dependencies are installed (see below for instructions), Drawpile can be built the same way on all platforms.
+
+### Building with Qt Creator
+
+Open the root `CMakeLists.txt` file with Qt Creator and press Build.
+
+### Building from the command line
+
+Create a build directory and run cmake there:
+
+    mkdir build
+    cd build
+    cmake ..
+    make
+
+If Qt was not installed as a system library, you may need to tell CMake where to find it. For example:
+
+    cmake .. -DCMAKE_PREFIX_PATH=~/Qt/5.4/clang_64
+
+Some useful cmake arguments you can use:
+
+ * `-DCLIENT=off`: Compile only the server
+ * `-DTOOLS=on`: Compile additional tools (dprect2txt)
+ * `-DCMAKE_BUILD_TYPE=debug`: Compile a debugging version
+ * `-DINITSYS=systemd`: enable systemd socket activation and logging support for the dedicated server
+
+## Installing dependencies
+
+
+### Linux dependencies
 
 Install the dependencies using the distribution's package manager:
 
-* Arch Linux: `pacman -S qt5-base cmake gcc karchive kdnssd`
-* Debian: `apt-get install qt5base-dev cmake gcc g++` (note. karchive and kdnssd are not packaged in debian 8 stable)
+* Arch Linux: `pacman -S qt5-base cmake gcc karchive kdnssd giflib`
+* Debian: `apt-get install qt5base-dev libgif-dev cmake g++` (note. karchive and kdnssd are not packaged in debian 8 stable)
 
-### Windows
+### Windows dependencies
 
 First:
 
-* Install Qt Creator and the latest Qt version using the online installer from [qt.io](http://qt.io).
-* Install [cmake](http://www.cmake.org/).
-* Include gcc and cmake binary directories in your PATH environment variable.
+* Install Qt Creator, MinGW and the latest Qt version using the online installer from qt.io
+* Install cmake
+* Add gcc and cmake binary directories to your PATH environment variable
 
-Next, download the source code to the latest [KF5 frameworks](http://download.kde.org/stable/frameworks/).
+Next, download the sources for the required KF5 libraries.
 
 #### cmake-extra-modules
 
-This is needed to build karchive and other KF5 modules. Drawpile itself does not use it.
+This is needed to build KArchive and other KF5 modules. Drawpile itself does not use it.
 
 Unpack cmake-extra-modules, open the command prompt and execute:
 
@@ -121,15 +152,15 @@ Unpack the archive, open a command shell and run:
 
 Copy `libgif.a` to mingw's library directory and `gif_lib.h` to the include directory.
 
-### OSX
+### OSX dependencies
 
 Install Xcode and Xcode command line tools to get the C++ compiler. Install cmake (e.g. from [MacPorts](http://macports.org))
 
-Download the source code to the latest [KF5 frameworks](http://download.kde.org/stable/frameworks/).
+Download the source code to the latest KF5 frameworks.
 
 `$QTPATH` is the path to the Qt installation, e.g. `QTPATH=~/Qt/5.4/clang_64`.
 
-First, install `extra-cmake-modules`:
+First, install **extra-cmake-modules**:
 
     $ tar xfvz extra-cmake-modules-5.9.0.tar.xz
     $ cd extra-cmake-modules-5.9.0
@@ -137,7 +168,7 @@ First, install `extra-cmake-modules`:
     $ make
     $ make install
 
-Next, install `karchive`:
+Next, install **karchive**:
 
     $ tar xfvz karchive-5.9.0.tar.xz
     $ cd karchive-5.9.0
@@ -147,33 +178,11 @@ Next, install `karchive`:
     $ make
     $ make install
 
-KDNSSD is installed in the same way as KArchive.
+**KDNSSD** is installed in the same way as KArchive.
 
-Unpact GIFLIB sources and compile:
+Unpack **GIFLIB** sources and compile:
 
     $ ./configure --prefix=$QTPATH
     $ make
     $ make install
-
-## Building Drawpile
-
-### Linux
-
-Create a build directory and run cmake there:
-
-    mkdir build
-    cd build
-    cmake ..
-    make
-
-### Windows
-
-Open the root CMakeLists.txt file with QtCreator and press build.
-
-### OSX
-
-Compile the same way as under Linux or Windows. When building from the command line,
-you may need to specify Qt's root directory explicitly. For example:
-
-    cmake .. -DCMAKE_PREFIX_PATH=~/Qt/5.4/clang_64
 
