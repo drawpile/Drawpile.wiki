@@ -5,7 +5,7 @@ To compile the client, you will need:
 * Qt 5 development libraries
 * KF5 KArchive (bundled, but use external library if available)
 * KF5 KDNSSD (optional)
-* GIFLIB (optional)
+* [GIFLIB](http://sourceforge.net/projects/giflib/) (optional)
 * QtColorPicker (bundled, but use external library if available)
 * cmake
 * g++ or clang
@@ -15,7 +15,7 @@ To compile the client, you will need:
 Install the dependencies using the distribution's package manager:
 
 * Arch Linux: `pacman -S qt5-base cmake gcc karchive kdnssd`
-* Debian: `apt-get install qt5base-dev cmake gcc g++` (note. karchive and kdnssd are not package in debian 8 stable)
+* Debian: `apt-get install qt5base-dev cmake gcc g++` (note. karchive and kdnssd are not packaged in debian 8 stable)
 
 ### Windows
 
@@ -29,10 +29,12 @@ Next, download the source code to the latest [KF5 frameworks](http://download.kd
 
 #### cmake-extra-modules
 
+This is needed to build karchive and other KF5 modules. Drawpile itself does not use it.
+
 Unpack cmake-extra-modules, open the command prompt and execute:
 
     cd (path to ecm)
-    cmake .. -DCMAKE_INSTALL_PREFIX=$QTPATH -G "MinGW Makefiles"
+    cmake . -DCMAKE_INSTALL_PREFIX=$QTPATH -G "MinGW Makefiles"
     mingw32-make install
 
 #### karchive
@@ -106,6 +108,19 @@ fix it properly, but you can bypass it by taking out the `DNSSD_FUNCTION_FOUND` 
 
 As with karchive, remember to copy the DLL file from build/bin to the deployment folder!
 
+#### GIFLIB
+
+Building GIFLIB the right way requires a full MSYS install since it uses autotools as the build system.
+Luckily, it is very simple to build manually.
+
+Unpack the archive, open a command shell and run:
+
+    cd lib
+    gcc -c *.c
+    ar rcs libgif.a *.o
+
+Copy `libgif.a` to mingw's library directory and `gif_lib.h` to the include directory.
+
 ### OSX
 
 Install Xcode and Xcode command line tools to get the C++ compiler. Install cmake (e.g. from [MacPorts](http://macports.org))
@@ -128,13 +143,13 @@ Next, install `karchive`:
     $ cd karchive-5.9.0
     $ mkdir build
     $ cd build
-    $ cmake .. -DCMAKE_INSTALL_PREFIX=$QTPATH -DCMAKE_INSTALL_PREFIX=$QTPATH
+    $ cmake .. -DCMAKE_PREFIX_PATH=$QTPATH -DCMAKE_INSTALL_PREFIX=$QTPATH
     $ make
     $ make install
 
 KDNSSD is installed in the same way as KArchive.
 
-Download [GIFLIB](http://sourceforge.net/projects/giflib/) sources and compile:
+Unpact GIFLIB sources and compile:
 
     $ ./configure --prefix=$QTPATH
     $ make
@@ -161,3 +176,4 @@ Compile the same way as under Linux or Windows. When building from the command l
 you may need to specify Qt's root directory explicitly. For example:
 
     cmake .. -DCMAKE_PREFIX_PATH=~/Qt/5.4/clang_64
+
