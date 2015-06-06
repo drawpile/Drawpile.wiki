@@ -11,3 +11,7 @@ This message is shown in the video export dialog if Ffmpeg is not found. Ffmpeg 
 This problem is most likely caused by an incompatibility between Qt and the graphics tablet driver. As a workaround, try disabling tablet support from the preferences dialog. This causes Drawpile to treat the tablet like a mouse, meaning invalid data in the tablet events get ignored. A downside is that you will also lose support for stylus pressure sensitivity.
 
 Since Drawpile 0.9.9, there is an option to enable a tablet event bug workaround mode. Try this before disabling tablet support entirely.
+
+## No pressure sensitivity with Surface Pro 3 pen
+
+You need to install N-Trig's wintab drivers.
