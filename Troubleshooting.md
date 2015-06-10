@@ -15,3 +15,11 @@ Since Drawpile 0.9.9, there is an option to enable a tablet event bug workaround
 ## No pressure sensitivity with Surface Pro 3 pen
 
 You need to install N-Trig's wintab drivers.
+
+## OSX: "Drawpile" can't be opened because it is from an unidentified developer
+
+Since I am not a registered Apple developer, the Drawpile package is not signed. To run
+it, go to *Security and Privacy* section in *System preferences*. There should be a label
+'"Drawpile" was blocked from opening because it is not from an identified developer' and a
+*Open anyway* button. Click on the button to allow Drawpile to run. You only need to do this
+once until you upgrade Drawpile again.
