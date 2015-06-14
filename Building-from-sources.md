@@ -183,6 +183,8 @@ Next, install **karchive**:
     $ make
     $ make install
 
+Note. To maintain compatibility with OSX 10.8, remove LZMA support. (Just remove the lines that search for that library in CMakeLists.txt)
+
 **KDNSSD** is installed in the same way as KArchive.
 
 Unpack **GIFLIB** sources and compile:
