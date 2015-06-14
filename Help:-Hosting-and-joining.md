@@ -36,15 +36,21 @@ Right click to copy the address to the clipboard. Note that the builtin server t
 
 ### Dealing with firewalls
 
-Home routers typically come with a [NAT](http://en.wikipedia.org/wiki/Network_address_translation) firewall enabled by default. This means all the computers in the network appear as a single IP address to the Internet. For basic web surfing, this is not a problem, but it makes it difficult for others to connect to you.
+Due to the shortage of IPv4 addresses, home routers typically come with a [NAT](http://en.wikipedia.org/wiki/Network_address_translation) firewall enabled by default.
+This means all the computers in the network are hidden behind a single IP address.
+For basic web surfing this is not a problem, but it makes it difficult for others to connect to you since the router doesn't know which machine on the internal network the incoming connection should be directed to.
 
-There are at least three solutions to the NAT problem:
+Since version 1.0.0, Drawpile can use UPnP (supported by most home routers) to automatically configure port forwarding. Note that if there are multiple Drawpile instances behind the same router, they may steal each others port redirections. To avoid this, select a different port for each in the settings dialog.
+
+If automatic port forwarding is not available, there are a few other ways the NAT problem
+can be worked around:
 
 * Have someone who is not behind a NAT host the session
 * Run a dedicated server on a machine not behind a NAT
-* Set up port forwarding
+* Use a virtual network, such as Hamachi
+* Set up port forwarding manually
 
-Solutions 1 and 2 are not often possible or practical, so that leaves port forwarding. How to set it up depends greatly on which router you have, but in general it goes like this:
+How to manually set up port forwarding depends on your router, but it typically goes something like this:
 
 1. Go to the router configuration site (Often 192.168.1.1 or 10.0.0.1)
 2. Go to the "forwarding" or "virtual servers" page
@@ -56,7 +62,7 @@ When hosting from behind a NAT, the address in the status bar is your private ne
 
 [[screenshots/netstatus_ctx.png]]
 
-Right click on the address and select "Get externally visible IP address" to replace the internal address with the public one.
+Right click on the address and select "Get externally visible IP address" to replace the internal address with the public one. When UPnP is used, Drawpile will automatically fetch the public IP from the router. The IP will automatically change, usually in a few seconds, after the server is started. If it does not change, it means automatic forwarding could not be set up for some reason.
 
 ## Joining a drawing session
 
