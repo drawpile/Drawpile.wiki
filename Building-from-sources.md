@@ -8,6 +8,7 @@ To compile the client, you will need:
    * KF5 KDNSSD (optional)
 * [GIFLIB](http://sourceforge.net/projects/giflib/) (optional)
 * [QtColorPicker](https://github.com/mbasaglia/Qt-Color-Picker) (bundled, but external library is used if available)
+* [MiniUPnP client library](http://miniupnp.free.fr/) (optional)
 * [cmake](http://www.cmake.org/)
 * g++ or clang
 
@@ -45,7 +46,7 @@ Some useful cmake arguments you can use:
 
 Install the dependencies using the distribution's package manager:
 
-* Arch Linux: `pacman -S qt5-base cmake gcc karchive kdnssd giflib`
+* Arch Linux: `pacman -S qt5-base cmake gcc karchive kdnssd giflib miniupnpc`
 * Debian: `apt-get install qt5base-dev libgif-dev cmake g++` (note. karchive and kdnssd are not packaged in debian 8 stable)
 
 ### Windows dependencies
@@ -152,6 +153,10 @@ Unpack the archive, open a command shell and run:
 
 Copy `libgif.a` to mingw's library directory and `gif_lib.h` to the include directory.
 
+#### MiniUPnP
+
+TODO
+
 ### OSX dependencies
 
 Install Xcode and Xcode command line tools to get the C++ compiler. Install cmake (e.g. from [MacPorts](http://macports.org))
@@ -186,3 +191,7 @@ Unpack **GIFLIB** sources and compile:
     $ make
     $ make install
 
+Unpack **miniupnpc** and install:
+
+    $ INSTALLPREFIX=$QTPATH make install
+    
