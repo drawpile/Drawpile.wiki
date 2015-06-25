@@ -14,6 +14,8 @@ All the menu and action button shortcuts can be customized. Go to _Edit/Preferen
 
 **Rotating the view:** Hold `Ctrl+space` and drag to rotate the view
 
+**Rotating a selection:** Hold `Alt` and drag to rotate a selection
+
 **Zooming**: There are three zooming methods:
 
 1. Zoom in/out with `Ctrl++` and `Ctrl+-` (customizable)
