@@ -39,7 +39,7 @@ Returns (200 OK):
 
     {
         "api_name": "drawpile-session-list",
-        "version": "1.0",
+        "version": "1.1",
         "name": "listing name",
         "description": "listing description",
         "favicon": "favicon URL" (optional)
@@ -49,7 +49,7 @@ When a list is added to Drawpile, it makes a request to this URL to make
 sure the API is of the correct type and version.
 
 The `api_name` should be `drawpile-session-list`.
-The version uses a semantic versioning scheme. The major number changes when backwards incompatible changes are made, and the minor version when the changes are backwards compatible. E.g. a client for version `1.0` will be able to use API versions `1.1` or `1.9`, but not `2.0`. A client for `1.1`, however, will not be able to use API `1.0`.
+The version uses a semantic versioning scheme. The major number changes when backwards incompatible changes are made, and the minor version when the changes are backwards compatible. E.g. a client for version `1.0` will be able to use API versions `1.1` or `1.9`, but not `2.0`. A client for `1.1`, however, might not be able to use API `1.0`.
 
 The `name` is the name that will be shown in the list selection dropdown. The `description` text is a longer description (few sentences at most) of the list.
 
@@ -68,6 +68,7 @@ Returns (200 OK):
         "title": "session title",
         "users": number of users,
         "password": true/false (is the session password protected),
+        "nsfm": true/false (Not Suitable For Minors),
         "owner": "username",
         "started": "YYYY-MM-DD HH:MM:SS" (timestamp in ISO 8601 format, UTC+0 timezone)
     }, ...
@@ -80,6 +81,7 @@ The following query parameters can be used:
 * `?title=substring` filter sessions to those whose title contains the given substring
 * <del>`?hashtag=tag1,tag2,...` filter sessions to those whose title contains all of the given hashtags. The '#' character should be omitted.</del> (future)
 * `?protocol=version` show only sessions with the given protocol version
+* `?nsfm=true` show also sessions tagged "Not Suitable For Minors"
 
 ### Session announcement
 
@@ -96,6 +98,7 @@ The request body:
         "title": "session title",
         "users": user count,
         "password": boolean (is the session password protected),
+        "nsfm": boolean
     }
 
 The `id`, `protocol`, `owner` and `title` fields are required. The title may be empty, but this is not recommended. The server may choose to hide untitled sessions.
@@ -107,6 +110,8 @@ If no port is specified, the default (27750) is used.
 The server may check that the session exists by connecting to the announced host. (Most servers will probably not implement this feature.)
 
 The `owner` field is the name of the user who started the session.
+
+The `nsfm` field is used to inform that the session will contain material not suitable for minors. This tag, once set, cannot be unset. The server may also implicitly apply the tag based on words appearing in the title.
 
 Successful response (200 OK):
 
@@ -145,11 +150,13 @@ The request body:
         "title": "new title",
         "users": new user count,
         "password": is a password required (true/false),
-        "owner": "session owner's name"
+        "owner": "session owner's name",
+        "nsfm": true
     }
 
 All fields are optional. If the values have not changed since the last refresh, an empty request (`{ }`) can be
 sent to just update the `last_active` timestamp.
+The NSFM tag can only be added: once set, it cannot be removed.
 
 Successful response (200 OK):
 
@@ -176,3 +183,12 @@ HTTPS should be preferred.
 
 TODO: authentication?
 
+## History
+
+Version 1.1
+
+ * Added NSFM tag
+
+Version 1.0
+
+ * First version
