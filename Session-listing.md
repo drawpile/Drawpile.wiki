@@ -117,7 +117,8 @@ Successful response (200 OK):
 
     {
         "id": listing ID number,
-        "key": "update key"
+        "key": "update key",
+        "message": "welcome message" (optional)
     }
 
 The update key is a random string that is used as a password when refreshing this session.
@@ -188,6 +189,7 @@ TODO: authentication?
 Version 1.1
 
  * Added NSFM tag
+ * Added "message" field to successful announcement reply
 
 Version 1.0
 
