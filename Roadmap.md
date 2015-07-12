@@ -1,29 +1,20 @@
-Versions 0.7.x:
-* Layer and OpenRaster support (released: 0.7.0)
-* Layer blending modes (released: 0.7.1)
-* Indirect drawing (released: 0.7.1)
-* Copy&paste support (released: 0.7.2)
+With version 1.0 now out, development continues in two branches: The **master** branch is the main development branch which will become version 2.0. The **stable-1.x** branch is for version 1.x.x releases.
 
-Versions 0.8.x:
-* Undo/redo support (released: 0.8.0)
-* Session recording (released: 0.8.2)
-* Video export from session recording (released: 0.8.2)
-* Stroke smoothing to compensate jittery mouse/tablet input (released: 0.8.3)
-* Stylus pressure response curve editing (released: 0.8.3)
-* Indexed recordings (released: 0.8.6)
+## Version 2.x roadmap
 
-Versions 0.9.x:
-* Multiserver (released: 0.9.0)
-* Session hibernation (released: 0.9.2)
-* Translations (now supported)
+Version 2.0
 
-Version 1.0.0:
-* Stable protocol
-* Stable version with ports for Windows and OSX
+ * New protocol
+ * QtQuick based canvas
 
-## Unsorted TODO list
+Version 2.1
 
-* <del>Pasted image rotation</del>
+ * Encrypted sessions
+
+Version 2.?
+
+ * Alternative Tablet PC UI
+ * Improved brush engine?
 
 ## Feature brainstorming
 
@@ -33,6 +24,5 @@ Ideas for future features. Feel free to add your own here!
 * Chat widget themes
 * Spectator mode: non-participating clients.
 * Mobile client with QML based UI
-* QML based UI for desktop client using Qt Quick Controls?
 * Scripting support for custom chat commands, etc.
 * Configurable canvas shortcut keys (ctrl, alt, space, etc.)
