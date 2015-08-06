@@ -100,15 +100,10 @@ The following old commands are removed:
  * User Attributes: replaced by User ACL and Session ownership.
    Immutable flags (such as Mod and Auth) are moved to Join message.
  * Session config: replaced by Server Message and General ACL messages
- * Session snapshotting (reinitialization)
+ * Session snapshotting (replaced by session resetting)
 
 In the new protocol, the Snapshot message is removed in favor of simpler
-session initialization. Previously, a new snapshot could be constructed
-at any time. However, the value added by this feature is dubious while the increased
-complexity to support it is obvious. Perhaps the biggest burden imposed by
-this feature is the requirement to track undo history to prevent
-undos that cross snapshot points. This is no longer even possible with
-opaque command messages.
+session initialization and explicit session resetting.
 
 ## Message format
 
@@ -311,7 +306,7 @@ using Snapshot messages. However, this will not work in the new protocol, since
 we want to ensure that all Opaque messages sent by a client end up in the session
 history in the same order. (This is to make session encryption easier.)
 
-Since session reinitialization is no longer supported, we can do away with the Snapshot
+Since server controlled session snapshotting is no longer supported, we can do away with the Snapshot
 message all together. Instead, a fresh session starts out in a special initialization state.
 In this state, only the first user (the hosting user) may send commands. If any other
 user joins while initialization is incomplete, their messages will be held in a buffer
@@ -336,6 +331,77 @@ Change command should not be used during initialization.
 
 Session initialization may contain UserJoin messages for context IDs other than the
 hosting user. Once initialization is complete, the server should generate Logout messages for all non-existent users.
+
+### Session reset
+
+Session resetting is a generalisation of the session snapshot feature from the old protocol.
+Unlike snapshotting, resetting is initiated by a (session owner) client. Like snapshotting,
+the reset replaces the session history, but while snapshotting was intended to be 
+transparent to clients, resetting can be used to entirely change the session content.
+
+The purpose of session resetting is to reduce the amount of history new users have to download
+when joining a long running session.
+
+A session owner initiates the reset by sending a server command:
+
+    {
+        "cmd": "session-reset"
+    }
+
+Usually, as part of the snapshot procedure, the initiating client will lock the canvas and
+disable logins for the duration. (Any clientside locks will be cleared naturally by the reset.)
+
+Upon receiving the session-reset command, the server will clear the session history and
+go into a session initialization state, like when the session was first created. All
+input from users other than the resetter will be put on hold until the reset is complete.
+When the server is ready, it will inform the resetter with a message:
+
+    {
+        "type": "reset",
+		"state": "init",
+        "message": "Prepared to receive session data"
+    }
+
+All further commands from the resetting user will then be treated like in the session
+initialization phase. Typically, the reset will be a snapshot of the current canvas,
+but it can also be a new blank slate, for example. As in initialization mode, the user
+sends an `init-complete` command to finish the reset. At this point, the server
+has a complete new session starting point and any queued messages (usually there should
+be none) can be added to it and all users unblocked.
+
+If the resetter disconnects before initialization is complete, the new state is discarded and
+the original restored. The session will then continue as if nothing had happened.
+
+The server will prepend the following messages to the reset:
+
+ * Join messages for currently logged in users
+ * Session ownership assignment
+ * The current session title
+
+The resetter is responsible for setting any opaque access control flags.
+
+When the server has the complete reset snapshot, it will inform all logged in users,
+the resetter included, before sending the new session content as normal:
+
+    {
+        "type": "reset",
+        "state": "reset",
+        "message": "Session reset"
+    }
+
+Upon receiving this message, clients must clear their session history and canvas content.
+This includes setting the canvas size to zero and clearing all access control flags,
+including session ownership status. (Note: this affects only the clientside flags:
+user count limit and other server enforced settings are not changed.)
+
+Clients should not assume their brush settings (or any other state) were restored
+in the reset.
+
+If session encryption is used, all clients must change their keys before continuing.
+The resetter must do the keychange as the first thing in the reset snapshot. Since
+messages sent before the reset (i.e. those held in the queue during the reset) cannot
+be decrypted afterwards, the resetter should lock all users, then wait for a while
+before starting the reset to minimize the chances of any message being enqueued.
 
 ### Session ownership
 
