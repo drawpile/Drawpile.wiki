@@ -47,7 +47,7 @@ Some useful cmake arguments you can use:
 Install the dependencies using the distribution's package manager:
 
 * Arch Linux: `pacman -S qt5-base cmake gcc karchive kdnssd giflib miniupnpc`
-* Debian: `apt-get install qt5base-dev libgif-dev cmake g++` (note. karchive and kdnssd are not packaged in debian 8 stable)
+* Debian: `apt-get install qtbase5-dev libgif-dev cmake g++` (note. karchive and kdnssd are not packaged in debian 8 stable)
 
 ### Windows dependencies
 
