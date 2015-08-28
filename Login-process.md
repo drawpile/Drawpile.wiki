@@ -1,8 +1,14 @@
-This document applies both to the current protocol version and the planned v4 revision.
+This document primarily documents the work-in-progress v4 protocol revision, but it mostly applies to the current version as well. (The difference between the two versions is that in v4 the messages are JSON encoded while the old protocol used a custom text based encoding.)
 
 [[images/login-flowchart.png]]
 
 The above diagram illustrates the login process.
+
+ServerCommand messages are used during the login phase. The server returns three different types of replies:
+
+ * LOGIN -- For server-push announcements (initial greeting and available sessions)
+ * RESULT -- Successful command result
+ * ERROR -- Command failure, will disconnect automatically
 
 ## Initial handshake
 
@@ -30,6 +36,15 @@ To initiate, the client sends the command `STARTTLS`. The server, upon receiving
 command, responds with a `STARTTLS` of its own and calls `startServerEncryption()` (or the equivalent).
 The client starts clientside encryption when receiving the server's STARTTLS.
 
+Greeting message format (protocol4):
+
+    {
+        "type": "login",
+        "version": 16,
+        "flags": ["MULTI", "HOSTP", ...]
+    }
+
+
 ## Identification
 
 Before the login can proceed any further, the client must identify itself.
@@ -44,10 +59,36 @@ Possible responses to an ident command are:
  * Error: Invalid username
  * Error: User is banned
 
-On succesfull authentication, the user is also given a set of flags:
+On succesful authentication, the user is also given a set of flags:
 
- * Moderator: user has moderator privileges and may log in to any (unencrypted) session, even if password protected
- * Host: user is allowed to host sessions without needing a password
+ * "MOD": user has moderator privileges and may log in to any (unencrypted) session, even if password protected
+ * "HOST": user is allowed to host sessions without needing a password
+
+The ident command format (protocol4):
+
+    {
+        "cmd": "ident",
+        "args": ["username", "password"] (password is optional)
+    }
+
+Successful identification reply format (protocol 4):
+
+    {
+        "type": "result",
+        "state": "identOk",
+        "ident": "username",
+        "guest": true/false,
+        "flags": ["user flags"]
+    }
+
+In case a password is needed for this user:
+
+    {
+        "type": "result",
+        "state": "needPassword"
+    }
+
+This is not a fatal error; the client can retry the ident command with the password included.
 
 ## Session listing and selection
 
@@ -65,9 +106,41 @@ A session line contains the following information:
     * Session is closed (does not accept new users at the moment)
     * Session is persistent (will not disappear when last user leaves)
 
+The session list update message looks like this:
+
+    {
+        "type": "login",
+        "message: "New sessions!",
+        "title": "server title",
+        "sessions": [
+        {
+            "id": "session ID",
+            "protocol": "protocol version",
+            "users": user count,
+            "founder": "user name",
+            "title": "title",
+            "password": true,
+            "closed": true,
+            "persistent": true,
+            "asleep": false,
+            "encryption": { ... encryption settings ... }
+        }, ...
+        ],
+        "remove": ["id 1", "id 2", ...]
+    }
+
 The client can either join an existing session or host a new one.
 
-To join a session, the client send the join command and the session password, if needed.
+To join a session, the client sends the join command (and the session password, if needed):
+
+    {
+        "cmd": "join",
+        "args": ["session ID"],
+        "kwargs": {
+            "password": "session password" (if needed)
+        }
+    }
+
 
 When hosting a new session, the client must provide the following:
 
@@ -78,8 +151,31 @@ When hosting a new session, the client must provide the following:
  * Session password (v4 only)
  * Crypto settings (v4 only)
 
+Host command:
+
+    {
+        "cmd": "host",
+        "kwargs": {
+            "id": "custom session ID" (optional),
+            "protocol": "protocol version",
+            "user_id": desired user ID (1-254),
+            "password": "session password" (optional),
+            "host_password: "hosting password" (if needed),
+            "encryption": { ... encryption settings ... }
+        }
+    }
+
 If the join/host request was successful, the server will respond with an OK
 message that includes the session and user IDs assigned to the client.
+
+    {
+        "type": "result",
+        "state": "host" or "join",
+        "join": {
+            "id": "session ID",
+            "user": user ID (1-255)
+        }
+    }
 
 Possible joining errors are:
 
@@ -97,4 +193,20 @@ session. A newly created session starts out in an "initialization" state. The ho
 client must upload the initial session snapshot to finalize the session. Until the snapshot
 is fully uploaded, all user input is held in a buffer. If the host logs out without finishing
 the initialization, the session is terminated.
+
+The following error codes are used. Each error reply also includes a human readable error message, but the client can use the error code to display a localized message instead.
+
+ * tlsRequired -- The server requires that TLS is used to secure the connection
+ * syntax -- Command syntax error. This indicates a bug in the client software
+ * badUsername -- Invalid username
+ * badPassword -- Incorrect password
+ * banned -- User name is banned
+ * noIdent -- This is a guest-only server (never seen if the client is working as it should)
+ * noGuest -- Guest logins are not allowed
+ * closed -- The server or session is not accepting any more clients
+ * idInUse -- Session ID already in use
+ * notFound -- Specified session not found
+ * nameInUse -- This username is already in use (in the selected session)
+ * noTls -- TLS support not found (shouldn't happen normally)
+ * alreadySecure -- Client tried to upgrade to TLS twice (bug in client)
 

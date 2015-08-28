@@ -178,6 +178,35 @@ When the hosting user uploads the initial session state, the commands have
 already been filtered by the client's ACL filter. ACL change commands should
 not be included, except at the very end to set the configured settings.
 
+## Session states
+
+[[images/session-states.png|align=center]]
+
+There are four possible states for the session to be in:
+
+**Initialization**: This is the initial state for a newly created session. While
+initializing, the hosting client uploads the initial state, which should correspond to
+the client's own session history. The `init-complete` command signals the end
+of the history upload and the server moves to the *running* state. If new users
+log in during the initialization state, any (non-control) messages they send are held in a queue.
+If the hosting user leaves before completing the initial upload, the session will move to *running*
+state.
+
+**Running**: This is the normal running state. Upon entering this state, any possibly queued messages
+are added to the session history. Messages received from users are added to the history as normal
+in this state. When the last client of a non-persistent session leaves, it will move to the
+*shutdown* state.
+
+**Reset**: This state is similar to the *initialization* state. It can be triggered by session
+owners with the `session-reset` command. During reset, all input from users other than the resetter
+is queued like in the initialization state. The resetter uploads a new state snapshot, which will
+replace the existing session history. Once the snapshot is complete, it will be sent to all
+logged in users. If the resetter leaves before finishing the upload, the reset will be cancelled
+and the server returns to *running* state as if nothing had happened.
+
+**Shutdown**: This is a shortlived state in which the server prepares to shut down the session.
+No new logins are accepted in this state and when transitioning to it, all clients are disconnected.
+Once all users have disconnected, the session will be deleted.
 
 ## Semi-trusted server
 
@@ -219,6 +248,17 @@ Messages sent by the client should always take the form:
 
 The args is a list of positional arguments and kwargs is a map of named arguments. Both are optional.
 
+Supported commands (after login) are:
+
+ * **init-complete**: signals the completion of session initial data upload
+ * **sessionconf**: adjust server related session parameters
+ * **kick**: kick a user off the session
+ * **list-users**: return a list of users (admin tool)
+ * **session-status**: return session status report (admin tool)
+ * **kill-session**: forcibly shut down the session (moderator only)
+ * **announce-session**: announce the session at a listing server
+ * **unlist-session**: cancel session announcement
+
 Messages sent by the server should always contain the attribute `type`.
 The form varies by type, but is typically like this:
 
@@ -242,62 +282,7 @@ Possible types are:
 
 The login messages are fairly straightforward conversions of the old login messages to JSON.
 
-For example, session list is updated with:
-
-    {
-        "type": "login",
-        "title": "server title",
-        "update_sessions": [
-        {
-            "id": "session ID",
-            "protocol": "protocol version",
-            "users": user count,
-            "founder": "user name",
-            "title": "title",
-            "password": true,
-            "closed": true,
-            "persistent": true,
-            "encryption": { ... encryption settings ... }
-        }, ...
-        ],
-        "remove_sessions": ["id 1", "id 2", ...]
-    }
-
-To host a new session, the client sends:
-
-    {
-        "cmd": "host",
-        "kwargs": {
-            "id": "custom session ID" (optional),
-            "protocol": "protocol version",
-            "user_id": desired user ID (1-254),
-            "password": "session password" (optional),
-            "host_password: "hosting password" (if needed),
-			"encryption": { ... encryption settings ... }
-        }
-    }
-
-And to join a session:
-
-    {
-        "cmd": "join",
-        "args": ["session ID"],
-        "kwargs": {
-            "password": "session password" (if needed)
-        }
-    }
-
-The response to a successful host/join command is:
-
-    {
-        "type": "login",
-        "join": {
-            "id": "session ID",
-            "user": user ID (1-255)
-        }
-    }
-
-In case of error, a `type: error` message is sent.
+See [[Login process]] for details.
 
 ### Session initialization
 
