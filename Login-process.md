@@ -40,10 +40,12 @@ Greeting message format (protocol4):
 
     {
         "type": "login",
-        "version": 16,
+        "server-version": 4,
+        "major-version": 16, (optional)
         "flags": ["MULTI", "HOSTP", ...]
     }
 
+The `major-version` field is only present if the server supports only a specific protocol version. (This is usually the built-in server, since it can share code with the client.) A general purpose standalone server will be able to support any version with the same `server-version` and will omit the `major-version` field.
 
 ## Identification
 

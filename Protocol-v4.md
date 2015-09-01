@@ -1,15 +1,16 @@
-This is a design/brainstorming document for the third redesign of the Drawpile protocol. Implementation is tentatively slated for Drawpile 2.0 or later.
-The goals of this redesign are:
+This document describes the third revision of the Drawpile protocol. It is implemented in Drawpile 2.0.
+
+The goals of this redesign were:
 
  * Better decoupling of client features from the server
  * Improved client version-agnostism
  * Groundwork for semi-trusted servers
  * Simplified and more robust server implementation
 
-In the current protocol version, messages are divided into two types: *Meta* and *Command*.
+In the old protocol version, messages were divided into two types: *Meta* and *Command*.
 Command messages are used to modify the drawing board, while Meta messages are used
 for things such as user login notifications and ACL changes.
-The server is also responsible for upholding access controls by filtering
+The server was also responsible for upholding access controls by filtering
 out commands from locked users or to locked layers. This naturally means the
 server must keep partial track of the drawing board state (which layers exist)
 to correctly filter the commands.
@@ -44,9 +45,9 @@ With the new message types, the protocol version scheme is updated to a
 namespaced three component (`ns:X.Y.Z`) semantic versioning scheme. The components are:
 
  * ns - protocol namespace. The server can potentially support non-Drawpile clients.
- * X - major version. This is incremented when the server compatability is broken (i.e. non-interoperable changes to Transparent messages)
- * Y - minor version. This is incremented when non-control messages are changed. If a Transparent meta message is changed, both this and the major version should change.
- * Z - patch version. No changes to the messages, but client interpretation of some of them has changed. (e.g. meaning of brush size or brush rendering algorithm changed)
+ * X - server version. This is incremented when the server compatability is broken (i.e. non-interoperable changes to Transparent messages)
+ * Y - major version. This is incremented when non-control messages are changed. If a Transparent meta message is changed, both this and the server version should change.
+ * Z - minor version. No changes to the messages, but client interpretation of some of them has changed. (e.g. meaning of brush size or brush rendering algorithm changed)
 
 A server should accept any client whose major protocol version matches that of the server.
 All clients in a session should share the exact version, however.
@@ -68,7 +69,7 @@ All clients in a session should share the exact version, however.
    * Session title change
 
  * Meta (opaque)
-   * RecordedChat (server message separated to its own message type)
+   * (Recorded) Chat (server message separated to its own message type)
    * General ACL (new)
    * Layer ACL
    * User ACL (new)
@@ -415,7 +416,8 @@ the message format is:
             "closed": bool,
             "persistent": bool,
             "preservechat": bool,
-            "title": string
+            "title": string,
+            "nsfm": bool
         }
     }
 
@@ -426,6 +428,9 @@ and, unlike ACL messages, should not affect the interpretation or filtering
 of other messages on the client side. E.g. changing the "closed" flag will
 not have any effect on the current users, but will determine whether or not
 the server will let new users in.
+
+The `nsfm` flag tags the session as age-restricted. Once set, the flag cannot
+be unset expect by resetting the session.
 
 When session settings change, the server will send a message:
 
