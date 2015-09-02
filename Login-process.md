@@ -14,7 +14,7 @@ ServerCommand messages are used during the login phase. The server returns three
 
 When the connection is first opened, the server initiates the handshake by
 sending a greeting message. The greeting identifies the server as a Drawpile
-server and includes the protocol (major) version number and optional flags.
+server and includes the protocol (server) version number and optional flags.
 
 Possible flags are:
 
@@ -26,7 +26,7 @@ Possible flags are:
  * `IDENT` - non-guest access is supported
  * `NOGUEST` - users MUST authenticate with a password
 
-If the client is not compatible (mismatching major version or does not support
+If the client is not compatible (mismatching server version or does not support
 required extensions), it must disconnect.
 
 If the client and server both support it, TLS should be initiated.
@@ -40,12 +40,9 @@ Greeting message format (protocol4):
 
     {
         "type": "login",
-        "server-version": 4,
-        "major-version": 16, (optional)
+        "version": 4,
         "flags": ["MULTI", "HOSTP", ...]
     }
-
-The `major-version` field is only present if the server supports only a specific protocol version. (This is usually the built-in server, since it can share code with the client.) A general purpose standalone server will be able to support any version with the same `server-version` and will omit the `major-version` field.
 
 ## Identification
 
