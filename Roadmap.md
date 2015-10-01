@@ -26,4 +26,4 @@ Ideas for future features. Feel free to add your own here!
 * Mobile client with QML based UI
 * Scripting support for custom chat commands, etc.
 * Configurable canvas shortcut keys (ctrl, alt, space, etc.)
-* [Animation Timeline that stores keyframes in layers](https://github.com/callaa/Drawpile/issues/261)
+* [Animation Timeline that stores keyframes in layers](https://github.com/callaa/Drawpile/issues/275)
