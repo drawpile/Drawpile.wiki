@@ -7,12 +7,12 @@
 * [[Translate|Translating]]
 
 **Protocol**
-[[Protocol v4]]
-[[Login process]]
-[[Session encryption]]
-[[Session listing]]
+* [[Protocol v4]]
+* [[Login process]]
+* [[Session encryption]]
+* [[Session listing]]
 
 **Tech**
-[[OpenRaster]]
-[[Retcon|Retroactive consistency]]
+* [[OpenRaster]]
+* [[Retcon|Retroactive consistency]]
 
