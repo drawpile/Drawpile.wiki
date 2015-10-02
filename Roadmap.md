@@ -5,7 +5,6 @@ With version 1.0 now out, development continues in two branches: The **master** 
 Version 2.0
 
  * New protocol
- * QtQuick based canvas
 
 Version 2.1
 
@@ -14,6 +13,7 @@ Version 2.1
 Version 2.?
 
  * Alternative Tablet PC UI
+ * QtQuick based canvas
  * Improved brush engine?
 
 ## Feature brainstorming
@@ -23,7 +23,6 @@ Ideas for future features. Feel free to add your own here!
 * New paint engine (GEGL? OpenGL based painting?)
 * Chat widget themes
 * Spectator mode: non-participating clients.
-* Mobile client with QML based UI
 * Scripting support for custom chat commands, etc.
 * Configurable canvas shortcut keys (ctrl, alt, space, etc.)
 * [Animation Timeline that stores keyframes in layers](https://github.com/callaa/Drawpile/issues/275)
