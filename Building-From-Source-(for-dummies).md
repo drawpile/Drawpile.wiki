@@ -1,6 +1,6 @@
 Building Drawpile on Debian Sid:
 ---
-apt-get install build-essential cmake git qt5-default libkf5archive-dev libqt5svg5-dev qtmultimedia5-dev<br>
+apt-get install build-essential cmake git libkf5archive-dev libqt5svg5-dev qtmultimedia5-dev<br>
 mkdir ~/.local/src<br>
 cd ~/.local/src<br>
 git clone https://github.com/callaa/Drawpile.git<br>
