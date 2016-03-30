@@ -5,10 +5,10 @@ To compile the client, you will need:
 * [Qt 5](http://qt.io) development libraries
 * These [KDE Frameworks 5](http://download.kde.org/stable/frameworks/) libraries:
    * KArchive (bundled, but use external library if possible)
-   * KF5 KDNSSD (optional)
-* [GIFLIB](http://sourceforge.net/projects/giflib/) (optional)
+   * KDNSSD (optional, enables local server discovery)
+* [GIFLIB](http://sourceforge.net/projects/giflib/) (optional, enables animated GIF export)
 * [QtColorPicker](https://github.com/mbasaglia/Qt-Color-Picker) (bundled, but external library is used if available)
-* [MiniUPnP client library](http://miniupnp.free.fr/) (optional)
+* [MiniUPnP client library](http://miniupnp.free.fr/) (optional, enables automatic port forwarding)
 * [cmake](http://www.cmake.org/)
 * g++ or clang
 
@@ -47,7 +47,8 @@ Some useful cmake arguments you can use:
 Install the dependencies using the distribution's package manager:
 
 * Arch Linux: `pacman -S qt5-base cmake gcc karchive kdnssd giflib miniupnpc`
-* Debian: `apt-get install qtbase5-dev libgif-dev cmake g++` (note. karchive and kdnssd are not packaged in debian 8 stable)
+* Debian stable: `apt-get install qtbase5-dev libgif-dev cmake g++` (note. karchive and kdnssd are not packaged in debian 8 stable)
+* Ubuntu 14.04: `apt-get install qtbase5-dev qtmultimedia5-dev libqt5svg5-dev libminiupnpc-dev libgif-dev cmake` (note. karchive and kdnssd are not packaged in ubuntu 14.04)
 
 ### Windows dependencies
 
