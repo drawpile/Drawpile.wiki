@@ -48,7 +48,7 @@ Install the dependencies using the distribution's package manager:
 
 * Arch Linux: `pacman -S qt5-base cmake gcc karchive kdnssd giflib miniupnpc`
 * Debian stable: `apt-get install qtbase5-dev libgif-dev cmake g++` (note. karchive and kdnssd are not packaged in debian 8 stable)
-* Ubuntu 14.04: `apt-get install qtbase5-dev qtmultimedia5-dev libqt5svg5-dev libminiupnpc-dev libgif-dev cmake` (note. karchive and kdnssd are not packaged in ubuntu 14.04)
+* Ubuntu 14.04: `apt-get install qtbase5-dev qtmultimedia5-dev libqt5svg5-dev libminiupnpc-dev libgif-dev cmake qttools5-dev qttools5-dev-tools` (karchive is not packaged in ubuntu 14.04.) You can get kdnssd by install `kdelibs5-dev` but that will pull in a lot of packages.
 
 ### Windows dependencies
 
