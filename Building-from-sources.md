@@ -10,7 +10,7 @@ To compile the client, you will need:
 * [QtColorPicker](https://github.com/mbasaglia/Qt-Color-Picker) (bundled, but external library is used if available)
 * [MiniUPnP client library](http://miniupnp.free.fr/) (optional, enables automatic port forwarding)
 * [cmake](http://www.cmake.org/)
-* g++ or clang
+* g++, clang or Visual Studio (community edition)
 
 
 After the dependencies are installed (see below for instructions), Drawpile can be built the same way on all platforms.
@@ -18,6 +18,8 @@ After the dependencies are installed (see below for instructions), Drawpile can 
 ### Building with Qt Creator
 
 Open the root `CMakeLists.txt` file with Qt Creator and press Build.
+
+When building with MSVC, the machine type might not be set correctly (Qt creator bug?). If this happens, try running cmake from the VS command line.
 
 ### Building from the command line
 
@@ -35,7 +37,7 @@ If Qt was not installed as a system library, you may need to tell CMake where to
 Some useful cmake arguments you can use:
 
  * `-DCLIENT=off`: Compile only the server
- * `-DTOOLS=on`: Compile additional tools (dprect2txt)
+ * `-DTOOLS=on`: Compile additional tools (dprect2txt, txt2dprec)
  * `-DCMAKE_BUILD_TYPE=debug`: Compile a debugging version
  * `-DINITSYS=systemd`: enable systemd socket activation and logging support for the dedicated server
 
@@ -50,7 +52,7 @@ Install the dependencies using the distribution's package manager:
 * Debian stable: `apt-get install qtbase5-dev libgif-dev cmake g++` (note. karchive and kdnssd are not packaged in debian 8 stable)
 * Ubuntu 14.04: `apt-get install qtbase5-dev qtmultimedia5-dev libqt5svg5-dev libminiupnpc-dev libgif-dev cmake qttools5-dev qttools5-dev-tools` (karchive is not packaged in ubuntu 14.04.) You can get kdnssd by install `kdelibs5-dev` but that will pull in a lot of packages.
 
-### Windows dependencies
+### Windows dependencies (MinGW)
 
 First:
 
@@ -155,6 +157,59 @@ Unpack the archive, open a command shell and run:
 Copy `libgif.a` to mingw's library directory and `gif_lib.h` to the include directory.
 
 #### MiniUPnP
+
+TODO
+
+### Windows dependencies (Visual Studio)
+
+Note: currently the official Drawpile package is built with 32 bit mingw, but I may switch to 64bit MSVC for future versions (2.0 and later).
+
+First:
+
+* Install Visual Studio (free community edition works fine)
+* Install Qt Creator, and the latest Qt version using the online installer from qt.io
+* Install cmake
+* Add cmake binary directory to your PATH environment variable
+
+Download the source code for the dependecies.
+
+Launch *Visual Studio Command Prompt* from the *Tools* menu. Enable 64 bit mode by entering:
+
+    cd "\Program Files (x86)\Microsoft Visual Studio 12.0\VC"
+    vcvarsall amd64
+
+`%QTPATH%` is the path to your (compiler specific) Qt installation.
+
+#### cmake-extra-modules
+
+    cd (path to ecm)
+    cmake . -DCMAKE_INSTALL_PREFIX=%QTPATH% -G "NMake Makefiles"
+    nmake install
+
+#### zlib
+
+Unpack zlib sources and run:
+
+    nmake /f win32/Makefile.msc
+    copy zlib.lib %QTPATH%/lib
+    copy zlib.h %QTPATH%/include
+    copy zconf.h %QTPATH%/include
+
+#### karchive
+
+    cmake .. -DCMAKE_INSTALL_PREFIX=%QTPATH% -DCMAKE_PREFIX_PATH=$QTPATH -G "NMake Makefiles"
+    nmake
+    nmake install
+
+#### kdnsd
+
+TODO (should be easier since there is no need to convert library types)
+
+#### libgif
+
+TODO
+
+#### miniupnpc
 
 TODO
 
