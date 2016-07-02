@@ -60,6 +60,10 @@ First:
 * Install cmake
 * Add gcc and cmake binary directories to your PATH environment variable
 
+For convenience when building the dependencies, set the variable QTPATH to point to your Qt installation:
+
+    SET QTPATH=C:\qt\5.7\mingw53_32
+
 Next, download the sources for the required KF5 libraries.
 
 #### cmake-extra-modules
@@ -69,7 +73,7 @@ This is needed to build KArchive and other KF5 modules. Drawpile itself does not
 Unpack cmake-extra-modules, open the command prompt and execute:
 
     cd (path to ecm)
-    cmake . -DCMAKE_INSTALL_PREFIX=$QTPATH -G "MinGW Makefiles"
+    cmake . -DCMAKE_INSTALL_PREFIX=%QTPATH% -G "MinGW Makefiles"
     mingw32-make install
 
 #### karchive
@@ -79,11 +83,10 @@ After installing ecm, you can build karchive:
     cd (path to karchive)
     mkdir build
     cd build
-    cmake .. -DCMAKE_INSTALL_PREFIX=$QTPATH -DCMAKE_PREFIX_PATH=$QTPATH -G "MinGW Makefiles" -DZLIB_LIBRARY:FILEPATH=$QTPATH\lib\libz.a -DZLIB_INCLUDE_DIR:PATH=$QTPATH\include
+    cmake .. -DCMAKE_INSTALL_PREFIX=%QTPATH% -DCMAKE_PREFIX_PATH=$QTPATH -G "MinGW Makefiles" -DZLIB_LIBRARY:FILEPATH=C:\Qt\tools\mingw530_32\lib\libz.a
     mingw32-make
     mingw32-make install
 
-(Replace `$QTPATH` with the path to the Qt MinGW installation, e.g. `C:\Qt\5.4\mingw491_32`.)
 When deploying, remember to copy the libkarchive DLL from the build/bin directory to Drawpile's folder!
 
 #### KDNSSD
@@ -132,7 +135,7 @@ Build KDNSSD
 
     mkdir build
     cd build
-    cmake .. -DCMAKE_BUILD_PREFIX=$QTPATH -DCMAKE_PREFIX=$QTPATH -DDNSSD_INCLUDE_DIR=$BONJOURSDK_INCLUDE_DIR
+    cmake .. -DCMAKE_BUILD_PREFIX=%QTPATH% -DCMAKE_PREFIX=%QTPATH% -DDNSSD_INCLUDE_DIR=$BONJOURSDK_INCLUDE_DIR
     mingw32-make
     mingw32-make install
 
@@ -158,7 +161,9 @@ Copy `libgif.a` to mingw's library directory and `gif_lib.h` to the include dire
 
 #### MiniUPnP
 
-TODO
+Unpack miniupnpc and run `mingw32make.bat`
+
+Copy libminiupnpc.a to Qt's lib directory and all the .h files to a directory named `miniupnpc` under Qt's include directory.
 
 ### Windows dependencies (Visual Studio)
 
