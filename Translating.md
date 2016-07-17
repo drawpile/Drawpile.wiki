@@ -1,7 +1,7 @@
 This is a guide to adding or updating translations for Drawpile.
 
 Drawpile loads the translation for the current preferred language
-of the operating system, or the language selected from the settings dialog (ver. 0.9.8).
+of the operating system, or the language selected from the settings dialog.
 If no translations for the selected language are available, the default English text will be used.
 
 ## Installing the translation tools
@@ -10,7 +10,7 @@ Translation files are edited with [Qt Linguist](http://doc.qt.io/qt-5/qtlinguist
 
 On **Linux**, `linguist-qt5` is usually available in the distro repositories:
 
-* Fedora: `yum install qt5-qttools-devel`
+* Fedora: `dnf install qt5-qttools-devel`
 * Archlinux: `pacman -S qt5-tools`
 * Debian & Ubuntu: `apt-get install qttools5-dev-tools`
 * OpenSUSE: `zypper install libqt5-linguist`
@@ -25,9 +25,9 @@ extracted from the SDK package. Simply unpack it into Drawpile's directory to us
 ## Getting latest Drawpile sources
 
 The best way to get the most up to date version of Drawpile's source code is to use Git and clone the repository.
-Another option is to download [the latest master branch package](https://github.com/callaa/Drawpile/archive/master.zip).
+Another option is to download [the latest stable-1.x branch package](https://github.com/callaa/Drawpile/archive/stable-1.x.zip).
 
-Note. Having the full source code is not strictly required, but it will help
+Having the full source code is not strictly required, but it will help
 because you will be able to see the context in which the words and phrases are used.
 
 ## Starting a new translation
