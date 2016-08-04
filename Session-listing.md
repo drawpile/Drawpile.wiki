@@ -67,6 +67,7 @@ Returns (200 OK):
         "protocol": "protocol version",
         "title": "session title",
         "users": number of users,
+        "usernames": ["list of user names", ...],
         "password": true/false (is the session password protected),
         "nsfm": true/false (Not Suitable For Minors),
         "owner": "username",
@@ -75,6 +76,8 @@ Returns (200 OK):
     ]
 
 The `host`, `port` and `id` fields form a unique key.
+
+The username list may be empty. Password protected sessions will not typically list users.
 
 The following query parameters can be used:
 
@@ -97,6 +100,7 @@ The request body:
         "owner": "username",
         "title": "session title",
         "users": user count,
+        "usernames": ["list of user names", ...],
         "password": boolean (is the session password protected),
         "nsfm": boolean
     }
@@ -112,6 +116,8 @@ The server may check that the session exists by connecting to the announced host
 The `owner` field is the name of the user who started the session.
 
 The `nsfm` field is used to inform that the session will contain material not suitable for minors. This tag, once set, cannot be unset. The server may also implicitly apply the tag based on words appearing in the title.
+
+The `usernames` field contains a list of logged in users. This is an optional field. Typically only sessions open to public will provide it.
 
 Successful response (200 OK):
 
@@ -150,6 +156,7 @@ The request body:
     {
         "title": "new title",
         "users": new user count,
+        "usernames": ["user name list", ...],
         "password": is a password required (true/false),
         "owner": "session owner's name",
         "nsfm": true
@@ -185,6 +192,10 @@ HTTPS should be preferred.
 TODO: authentication?
 
 ## History
+
+Version 1.2
+
+ * Added `usernames` field
 
 Version 1.1
 
