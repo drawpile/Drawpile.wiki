@@ -19,7 +19,7 @@ server and includes the protocol (server) version number and optional flags.
 Possible flags are:
 
  * `MULTI` - the server can host multiple sessions
- * `HOSTP` - a password is needed to host new sessions
+ * `HOSTP` - a password is needed to host new sessions (removed in 2.0)
  * `TLS` - the server supports TLS
  * `SECURE` - client MUST upgrade the connection to TLS before login can proceed
  * `PERSIST` - the server supports persistent sessions (i.e. sessions that are not deleted when the last user leaves)
@@ -41,7 +41,7 @@ Greeting message format (protocol4):
     {
         "type": "login",
         "version": 4,
-        "flags": ["MULTI", "HOSTP", ...]
+        "flags": ["MULTI", "PERSIST", ...]
     }
 
 ## Identification
@@ -61,7 +61,7 @@ Possible responses to an ident command are:
 On succesful authentication, the user is also given a set of flags:
 
  * "MOD": user has moderator privileges and may log in to any (unencrypted) session, even if password protected
- * "HOST": user is allowed to host sessions without needing a password
+ * "HOST": user is allowed to host sessions (if guest hosting is disabled, this flag is needed to host)
 
 The ident command format (protocol4):
 
@@ -96,7 +96,7 @@ The server will continue to update these until the client has made a selection.
 A session line contains the following information:
 
  * ID
- * Protocol minor version (must match the client's version)
+ * Full protocol version (must match the client's version)
  * Number of users
  * Name of the session's founder
  * Title
@@ -115,13 +115,12 @@ The session list update message looks like this:
         {
             "id": "session ID",
             "protocol": "protocol version",
-            "users": user count,
+            "userCount": user count,
             "founder": "user name",
             "title": "title",
-            "password": true,
+            "hasPassword": true,
             "closed": true,
             "persistent": true,
-            "asleep": false,
             "encryption": { ... encryption settings ... }
         }, ...
         ],
@@ -155,11 +154,10 @@ Host command:
     {
         "cmd": "host",
         "kwargs": {
-            "id": "custom session ID" (optional),
+            "alias": "custom session ID" (optional),
             "protocol": "protocol version",
             "user_id": desired user ID (1-254),
             "password": "session password" (optional),
-            "host_password: "hosting password" (if needed),
             "encryption": { ... encryption settings ... }
         }
     }
@@ -184,8 +182,8 @@ Possible joining errors are:
 
 Possible hosting errors are:
 
- * Incorrect hosting password
- * Session ID already in use
+ * Server is full
+ * Session alias already in use or invalid
 
 Right after the login OK is message is sent, the server moves the client to the
 session. A newly created session starts out in an "initialization" state. The hosting
