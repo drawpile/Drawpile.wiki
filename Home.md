@@ -21,4 +21,5 @@ For help on how to use the application, visit [Drawpile's homepage](http://drawp
 ## Technical documentation
 
 [[OpenRaster]]- state of OpenRaster support  
-[[Retroactive consistency]] - how the lag-free synchronization method works  
+[[How Drawpile works]] - an overview of how collaborative editing is implemented in Drawpile
+
