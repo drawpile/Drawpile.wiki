@@ -16,7 +16,6 @@ For help on how to use the application, visit [Drawpile's homepage](http://drawp
 [[Protocol v4]] - design document for the next major protocol revision  
 [[Login process]] - overview of the login process  
 [[Session encryption]] - design document for encrypted sessions  
-[[Session listing]] - design document for a public session listing feature  
 
 ## Technical documentation
 
