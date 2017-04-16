@@ -25,7 +25,7 @@ extracted from the SDK package. Simply unpack it into Drawpile's directory to us
 ## Getting latest Drawpile sources
 
 The best way to get the most up to date version of Drawpile's source code is to use Git and clone the repository.
-Another option is to download [the latest stable-1.x branch package](https://github.com/callaa/Drawpile/archive/stable-1.x.zip).
+Another option is to download [the latest master branch package](https://github.com/callaa/Drawpile/archive/master.zip).
 
 Having the full source code is not strictly required, but it will help
 because you will be able to see the context in which the words and phrases are used.
