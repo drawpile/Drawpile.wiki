@@ -4,7 +4,7 @@ To compile the client, you will need:
 
 * [Qt 5](http://qt.io) development libraries
 * These [KDE Frameworks 5](http://download.kde.org/stable/frameworks/) libraries:
-   * KArchive (bundled, but use external library if possible)
+   * KArchive
    * KDNSSD (optional, enables local server discovery)
 * [GIFLIB](http://sourceforge.net/projects/giflib/) (optional, enables animated GIF export)
 * [QtColorPicker](https://github.com/mbasaglia/Qt-Color-Picker) (bundled, but external library is used if available)
@@ -37,9 +37,20 @@ If Qt was not installed as a system library, you may need to tell CMake where to
 Some useful cmake arguments you can use:
 
  * `-DCLIENT=off`: Compile only the server
- * `-DTOOLS=on`: Compile additional tools (dprect2txt, txt2dprec)
+ * `-DSERVER=off`: Don't build the standalone server
+ * `-DSERVERGUI=off`: Do not include the server GUI. (Good when deploying to a headless server.)
+ * `-DTOOLS=on`: Compile additional tools (dprectool)
  * `-DCMAKE_BUILD_TYPE=debug`: Compile a debugging version
  * `-DINITSYS=systemd`: enable systemd socket activation and logging support for the dedicated server
+
+### Quick build & packaging scripts
+
+Scripts for building and packaging Drawpile for Linux (AppImage), Windows and OSX can be found in the `pkg` subdirectory.
+Usage instructions are found in the respective README files.
+
+The AppImage and Windows scripts use Docker and will automatically download the dependencies and set up the build environment. (The Windows version is crosscompiled with GCC.)
+
+The Mac build script must be run on OSX and the environment must be set up manually.
 
 ## Installing dependencies
 
@@ -167,8 +178,6 @@ Unpack miniupnpc and run `mingw32make.bat`
 Copy libminiupnpc.a to Qt's lib directory and all the .h files to a directory named `miniupnpc` under Qt's include directory.
 
 ### Windows dependencies (Visual Studio)
-
-Note: currently the official Drawpile package is built with 32 bit mingw, but I may switch to 64bit MSVC for future versions (2.0 and later).
 
 First:
 
