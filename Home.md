@@ -21,4 +21,4 @@ For help on how to use the application, visit [Drawpile's homepage](http://drawp
 
 [[OpenRaster]]- state of OpenRaster support  
 [[How Drawpile works]] - an overview of how collaborative editing is implemented in Drawpile
-
+[[External authentication]] - the external authentication system (new feature in version 2.0.6)
