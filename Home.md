@@ -13,12 +13,14 @@ For help on how to use the application, visit [Drawpile's homepage](http://drawp
 
 ## Protocol documentation
 
-[[Protocol v4]] - design document for the next major protocol revision  
+[[Protocol v4]] - design document for the current protocol version (slightly outdated)  
 [[Login process]] - overview of the login process  
 [[Session encryption]] - design document for encrypted sessions  
+[[External authentication]] - the external authentication system (new feature in version 2.0.6)
+[[Abuse report delivery]] - how abuse reports are delivered (new feature in version 2.0.6)
 
 ## Technical documentation
 
 [[OpenRaster]]- state of OpenRaster support  
 [[How Drawpile works]] - an overview of how collaborative editing is implemented in Drawpile
-[[External authentication]] - the external authentication system (new feature in version 2.0.6)
+

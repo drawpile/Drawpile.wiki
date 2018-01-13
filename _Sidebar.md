@@ -10,9 +10,10 @@
 * [[Protocol v4]]
 * [[Login process]]
 * [[Session encryption]]
-* [[Session listing]]
+* [[External authentication]]
+* [[Abuse report delivery]]
 
 **Tech**
 * [[OpenRaster]]
-* [[Retcon|Retroactive consistency]]
+* [[How Drawpile works]]
 
