@@ -2,19 +2,21 @@ With version 1.0 now out, development continues in two branches: The **master** 
 
 ## Version 2.x roadmap
 
-Version 2.0
-
- * New protocol
-
 Version 2.1
 
- * Encrypted sessions
+ * Improved paint engine (mypaint brushes?)
+ * Encrypted sessions (maybe later?)
 
 Version 2.?
 
  * Alternative Tablet PC UI
  * QtQuick based canvas
  * Improved brush engine?
+
+## Protocol change TODO list
+
+ * New command: PutTile { layer, row, col, repeat, (color|image)}: a fast and efficient alternative to PutImage to use when filling layers.
+ * A `flags` bitfield for LayerAttributes command.
 
 ## Feature brainstorming
 
