@@ -16,4 +16,4 @@
 **Tech**
 * [[OpenRaster]]
 * [[How Drawpile works]]
-
+* [[Qt bugs]]
