@@ -23,4 +23,4 @@ For help on how to use the application, visit [Drawpile's homepage](http://drawp
 
 [[OpenRaster]]- state of OpenRaster support  
 [[How Drawpile works]] - an overview of how collaborative editing is implemented in Drawpile
-
+[[Qt bugs]] - Qt bugs and feature requests relevant to Drawpile
