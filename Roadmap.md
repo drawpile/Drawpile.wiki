@@ -15,6 +15,8 @@ Version 2.?
 
  * New command: PutTile { layer, row, col, repeat, (color|image)}: a fast and efficient alternative to PutImage to use when filling layers.
  * A `flags` bitfield for LayerAttributes command.
+ * Add a "pause" command (sent by the server to clients.) Needed for soft-reset.
+ * Add a "reset please" command to allow the server to select the client for autoreset
 
 ## Feature brainstorming
 
