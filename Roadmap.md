@@ -17,6 +17,7 @@ Version 2.?
  * A `flags` bitfield for LayerAttributes command.
  * Add a "pause" command (sent by the server to clients.) Needed for soft-reset.
  * Add a "reset please" command to allow the server to select the client for autoreset
+ * Add tiered session and layer access controls: guest/authenticated/trusted/operator
 
 ## Feature brainstorming
 
