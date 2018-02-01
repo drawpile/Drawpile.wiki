@@ -93,9 +93,16 @@ The payload contains:
         "username": "username provided by the authserver",
         "flags": ["extra", "privileges", ...],
         "iat": issued at time (seconds since epoch),
+        "uid": unique user ID (optional),
         "group": "group ID" (if specified in request),
         "nonce": "random 64 bit hexadecimal string"
     }
+
+The `uid` is an optional field that contains a stable unique identifier
+for the user. When the auth server allows users to change their username
+(or have alternative usernames,) the uid provides a way to identify the user.
+The value should be either an integer or a string. An empty string or null
+is treated the same as if the field was omitted entirely.
 
 The Group ID is an optional field that allows user subsets to be
 created on the authserver side. When a group is used,
