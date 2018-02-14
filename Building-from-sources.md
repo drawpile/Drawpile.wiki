@@ -2,16 +2,20 @@
 
 To compile the client, you will need:
 
-* [Qt 5](http://qt.io) development libraries
-* These [KDE Frameworks 5](http://download.kde.org/stable/frameworks/) libraries:
-   * KArchive
-   * KDNSSD (optional, enables local server discovery)
-* [GIFLIB](http://sourceforge.net/projects/giflib/) (optional, enables animated GIF export)
-* [QtColorPicker](https://github.com/mbasaglia/Qt-Color-Picker) (bundled, but external library is used if available)
-* [MiniUPnP client library](http://miniupnp.free.fr/) (optional, enables automatic port forwarding)
 * [cmake](http://www.cmake.org/)
 * g++, clang or Visual Studio (community edition)
+* [Qt 5](http://qt.io) development libraries
+* These [KDE Frameworks 5](http://download.kde.org/stable/frameworks/) libraries:
+   * cmake-extra-modules (needed for building KArchive, not used by Drawpile itself)
+   * KArchive
 
+These optional dependencies enable extra features:
+
+* [GIFLIB](http://sourceforge.net/projects/giflib/) (enables animated GIF export)
+* [QtColorPicker](https://github.com/mbasaglia/Qt-Color-Picker) (bundled, but external library is used if available)
+* [MiniUPnP client library](http://miniupnp.free.fr/) (enables automatic port forwarding)
+* KDNSSD (enables local server discovery)
+* [Libsodium](https://libsodium.org/) (server only, enables external authentication support)
 
 After the dependencies are installed (see below for instructions), Drawpile can be built the same way on all platforms.
 
