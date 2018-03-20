@@ -15,9 +15,10 @@ Version 2.?
 
  * New command: PutTile { layer, row, col, repeat, (color|image)}: a fast and efficient alternative to PutImage to use when filling layers.
  * A `flags` bitfield for LayerAttributes command.
- * Add a "pause" command (sent by the server to clients.) Needed for soft-reset.
+ * Add a "pause" command (sent by the server to clients.) Needed for soft-reset. (Alternative: replace penmove with drawdabs)
  * Add a "reset please" command to allow the server to select the client for autoreset
  * Add tiered session and layer access controls: guest/authenticated/trusted/operator
+ * Add option to limit access to selection tool
 
 ## Feature brainstorming
 
