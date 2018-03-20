@@ -18,6 +18,7 @@ Version 2.?
  * Add a "pause" command (sent by the server to clients.) Needed for soft-reset. (Alternative: replace penmove with drawdabs)
  * Add a "reset please" command to allow the server to select the client for autoreset
  * Add tiered session and layer access controls: guest/authenticated/trusted/operator
+ * Trusted flag: assignable by operators.
  * Add option to limit access to selection tool
 
 ## Feature brainstorming
