@@ -1,25 +1,15 @@
 ## Version 2.x roadmap
 
-Version 2.1
+Version 2.2
 
- * Improved paint engine (mypaint brushes?)
- * Encrypted sessions (maybe later?)
+ * MyPaint brushes
+ * Smart server
 
-Version 2.?
+## Protocol change ideas for version 3.0
 
- * Alternative Tablet PC UI
- * QtQuick based canvas
- * Improved brush engine?
-
-## Protocol change TODO list
-
- * New command: PutTile { layer, row, col, repeat, (color|image)}: a fast and efficient alternative to PutImage to use when filling layers.
- * A `flags` bitfield for LayerAttributes command.
- * Add a "pause" command (sent by the server to clients.) Needed for soft-reset. (Alternative: replace penmove with drawdabs)
- * Add a "reset please" command to allow the server to select the client for autoreset
- * Add tiered session and layer access controls: guest/authenticated/trusted/operator
- * Trusted flag: assignable by operators.
- * Add option to limit access to selection tool
+ * Use websockets
+ * Use JSON-RPC for MSG_COMMAND
+ * Merge Chat and PrivateChat messages
 
 ## Feature brainstorming
 
