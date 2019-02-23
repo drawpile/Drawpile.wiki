@@ -3,6 +3,7 @@
 Version 2.2
 
  * MyPaint brushes
+ * Layers groups and special layers
  * Smart server
 
 ## Protocol change ideas for version 3.0
