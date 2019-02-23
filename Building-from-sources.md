@@ -6,7 +6,7 @@ To compile the client, you will need:
 * g++, clang or Visual Studio (community edition)
 * [Qt 5](http://qt.io) development libraries
 * These [KDE Frameworks 5](http://download.kde.org/stable/frameworks/) libraries:
-   * cmake-extra-modules (needed for building KArchive, not used by Drawpile itself)
+   * cmake-extra-modules
    * KArchive
 
 These optional dependencies enable extra features:
@@ -36,7 +36,7 @@ Create a build directory and run cmake there:
 
 If Qt was not installed as a system library, you may need to tell CMake where to find it. For example:
 
-    cmake .. -DCMAKE_PREFIX_PATH=~/Qt/5.4/clang_64
+    cmake .. -DCMAKE_PREFIX_PATH=~/Qt/5.9/clang_64
 
 Some useful cmake arguments you can use:
 
@@ -54,7 +54,7 @@ Usage instructions are found in the respective README files.
 
 The AppImage and Windows scripts use Docker and will automatically download the dependencies and set up the build environment. (The Windows version is crosscompiled with GCC.)
 
-The Mac build script must be run on OSX and the environment must be set up manually.
+The Mac build script must be run on OSX. A script for downloading and installing the dependencies is also provided.
 
 ## Installing dependencies
 
@@ -108,6 +108,9 @@ When deploying, remember to copy the libkarchive DLL from the build/bin director
 #### KDNSSD
 
 (This one is optional. If left out, the local server discovery feature will not be enabled.)
+
+(Note: There is an easier way to do this. Instead of linking directly to Bonjour, you can link
+to [dnssd_shim](https://github.com/callaa/dnssd_shim) instead. See the `pkg/win` directory for details.)
 
 Install [Bonjour SDK for Windows](https://developer.apple.com/bonjour/index.html)
 
@@ -235,6 +238,8 @@ TODO
 ### OSX dependencies
 
 Install Xcode and Xcode command line tools to get the C++ compiler. Install cmake (e.g. from [MacPorts](http://macports.org))
+
+Note: The steps below are automated by the `pkg/mac/install-deps.sh` script.
 
 Download the source code to the latest KF5 frameworks.
 
