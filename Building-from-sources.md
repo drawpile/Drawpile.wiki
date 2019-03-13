@@ -219,7 +219,7 @@ Unpack zlib sources and run:
 
 #### karchive
 
-    cmake .. -DCMAKE_INSTALL_PREFIX=%QTPATH% -DCMAKE_PREFIX_PATH=$QTPATH -G "NMake Makefiles"
+    cmake .. -DCMAKE_INSTALL_PREFIX=%QTPATH% -DCMAKE_PREFIX_PATH=%QTPATH% -G "NMake Makefiles"
     nmake
     nmake install
 
