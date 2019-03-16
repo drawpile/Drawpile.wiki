@@ -1,16 +1,17 @@
 ## Version 2.x roadmap
 
+Version 2.1
+
+ * Smart server
+
 Version 2.2
 
  * MyPaint brushes
  * Layers groups and special layers
- * Smart server
 
-## Protocol change ideas for version 3.0
+## Version 3.0
 
- * Use websockets
- * Use JSON-RPC for MSG_COMMAND
- * Merge Chat and PrivateChat messages
+Future stuff. See [[Protocol v5]]
 
 ## Feature brainstorming
 
