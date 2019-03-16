@@ -14,6 +14,7 @@ For help on how to use the application, visit [Drawpile's homepage](http://drawp
 ## Protocol documentation
 
 [[Protocol v4]] - design document for the current protocol version (slightly outdated)  
+[[Protocol v5]] - ideas for version 3.0  
 [[Login process]] - overview of the login process  
 [[Session encryption]] - design document for encrypted sessions  
 [[External authentication]] - the external authentication system (new feature in version 2.0.6)  
