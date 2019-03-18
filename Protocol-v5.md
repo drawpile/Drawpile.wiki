@@ -4,15 +4,40 @@ Version 3.0 will be the next chance to make big changes to the protocol.
 
 ## Websockets
 
-Websockets could be used instead of a plain TCP connections. This means Drawpile wouldn't have to implement all the basics itself, such as keep-alive and message framing.
+Websockets could be used instead of a plain TCP connections.
 
 The STARTTLS login command would be unnecessary. Instead, the use of encryption would decided by selecting either using either the ws or wss scheme. Now that certificates are available for to everyone thanks to Let's Encrypt, normal PKI should be used.
+
+MSG_PING would also be unnecessary, since keep-alive functionality is built-in to the websocket protocol.
+
+Pros:
+
+ * Makes it possible to implement native web clients
+ * Standard extension for compression
+
+Cons:
+
+ * Increased overhead due to bigger frame headers (might be significant for small messages)
+ * Compression is per-message only
+
+Compromise: maybe support both plain TCP and Websocket connections simultaneously?
 
 
 ## JSON-RPC
 
 The MSG_COMMAND command should use JSON-RPC. If websockets are used, all COMMAND type messages could be sent via the text channel.
 
+## 16 bit user IDs
+
+Pros:
+
+ * Simpler ID assignment (just an autoinc)
+ * No ID reuse
+
+Cons:
+
+ * Message header is 1 byte longer
+ * Session can run out of IDs (unlikely though, at an average rate of one login per second (each with a unique username,) it takes over 18 hours to exhaust all IDs.)
 
 ## Greeter server and redirects
 
