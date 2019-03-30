@@ -6,7 +6,7 @@ Version 3.0 will be the next chance to make big changes to the protocol.
 
 Websockets could be used instead of a plain TCP connections.
 
-The STARTTLS login command would be unnecessary. Instead, the use of encryption would decided by selecting either using either the ws or wss scheme. Now that certificates are available for to everyone thanks to Let's Encrypt, normal PKI should be used.
+The STARTTLS login command would be unnecessary. Instead, the use of encryption would decided by selecting either using either the ws or wss scheme.
 
 MSG_PING would also be unnecessary, since keep-alive functionality is built-in to the websocket protocol.
 
@@ -22,6 +22,13 @@ Cons:
 
 Compromise: maybe support both plain TCP and Websocket connections simultaneously?
 
+## Verify certificates normally
+
+Drawpile presently does not verify certificates against root CAs, but is instead designed to be used with self signed certificates. This is because when SSL support was added, Let's Encrypt didn't exist yet, so free SSL certs were not available.
+
+Drawpile should utilize PKI the normal way, but still support certificate pinning too for self-signed certs.
+
+The option to not upgrade the connection to SSL (when the server is configured with a cert) should be removed. Support for SSL is always available now.
 
 ## JSON-RPC
 
@@ -38,6 +45,7 @@ Cons:
 
  * Message header is 1 byte longer
  * Session can run out of IDs (unlikely though, at an average rate of one login per second (each with a unique username,) it takes over 18 hours to exhaust all IDs.)
+ * Layer and Annotation IDs must be upgraded to 32 bits too, since the first half is the ID of the user who created them.
 
 ## Greeter server and redirects
 
