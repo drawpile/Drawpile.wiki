@@ -8,6 +8,8 @@ Version 2.2
 
  * MyPaint brushes
  * Layers groups and special layers
+ * Bug fixes that need protocol changes:
+  * Bands of transparency in bottom and right borders when expanding canvas. (The dead space between nominal canvas size and the true size)
 
 ## Version 3.0
 
