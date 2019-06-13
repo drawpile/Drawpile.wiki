@@ -71,6 +71,11 @@ Login redirects enable a number of nice features:
  * Possible to update server version without disrupting existing sessions.
  * Greeter server does not have to be written in C++
 
+## Virtualhost
+
+Related to above, this feature might only be provided by the greeter service.
+
+When the server lists "VHOST" as one of its feature flags, the client should negotiate which domain name it was trying to reach.
 
 ## Miscellaneous protocol changes
 
