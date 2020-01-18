@@ -122,11 +122,11 @@ The undo algorithm for context id **C**:
 
 Redo works almost the same:
 
-1. Search backward in history, until the first `undone` UndoPoint **UP** belonging to *C* is found
+1. Find the first `undone` UndoPoint **UP** belonging to *C*, searching forward from the bottom of the undo stack.
 2. Find a state savepoint **SP** that was taken at or before *UP*.
-3. Mark all `undone` commands belonging to *C*, starting from *UP* as `done`.
+3. Mark `undone` commands belonging to *C*, from *UP* up to the next undopoint as `done`.
 4. Reset canvas to *SP*
- 5. Re-execute all not-`undone` commands starting from *SP*
+5. Re-execute all not-`undone` commands starting from *SP*
  
 Okay, so now we have undo and redo, but what happens when I press undo twice, draw something, then press redo? This implementation would redo the first undone changeset, but that's not what we want. When we draw something after undoing, we throw away all the changesets outside the undo stack, so there isn't anything to redo.
 
@@ -140,8 +140,7 @@ The new `gone` state behaves otherwise the same as `undone`, but it can never be
 
 Now, when we add a new UndoPoint to the history, we'll mark undone messages (that belong to the same context ID) as `gone`, to represent the fact that they are in a now unreachable fork of the undo history:
 
-1. Find last undo UndoPoint **UP** belonging to *C*
-2. Mark all undone messages belonging *C* starting from (and including) *UP* as `gone`
+1. Mark all `undone` messages belonging *C* as `gone`
 
 And that's it! We now have a multiuser aware undo/redo system!
 
