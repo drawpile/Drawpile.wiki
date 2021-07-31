@@ -79,4 +79,5 @@ When the server lists "VHOST" as one of its feature flags, the client should neg
 
 ## Miscellaneous protocol changes
 
-**Merge Chat and PrivateChat messages**: these are separate only for backward compatibility reasons.
+**Merge Chat and PrivateChat messages**: these are separate only for backward compatibility reasons.  
+**Adjustable undo depth**: A command that changes the depth of the undo stack. (Maybe resets undo history to enforce consistency when changed?)
