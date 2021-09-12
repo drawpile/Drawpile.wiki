@@ -1,14 +1,14 @@
-Version 2.1
-
- * Smart server
-
 Version 2.2
 
- * Layers groups and special layers
+ * Layers groups
  * [Animation Timeline that stores keyframes in layers](https://github.com/callaa/Drawpile/issues/275)
  * Bug fixes that need protocol changes:
-   * Bands of transparency in bottom and right borders when expanding canvas. (The dead space between nominal canvas size and the true size)
+   * ~~Bands of transparency in bottom and right borders when expanding canvas.~~ (fixed by removing the color guessing feature)
    * PutTile should include the last-edited-by tag
+ * New blend modes
+   * HSV
+   * Screen
+ * Adjustable undo depth
 
 Version 2.3
 
@@ -17,11 +17,3 @@ Version 2.3
 Version 3.0
 
  * Future stuff. See [[Protocol v5]]
-
-## Feature brainstorming
-
-Ideas for future features. Feel free to add your own here!
-
-* Chat widget themes
-* Spectator mode: non-participating clients.
-* Scripting support for custom chat commands, etc.
