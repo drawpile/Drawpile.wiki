@@ -14,9 +14,9 @@ https://hosted.weblate.org/projects/drawpile/libclient/
 
 ***
 
-# This is a guide to adding or updating translations for Drawpile.
+# Translation Offline
 
-Drawpile loads the translation for the current preferred language of the operating system, or the language selected from the settings dialog. If no translations for the selected language are available, the default English text will be used.
+This is a guide to adding or updating translations. Drawpile loads the translation for the current preferred language of the operating system, or the language selected from the settings dialog. If no translations for the selected language are available, the default English text will be used.
 
 ## Installing the translation tools
 
