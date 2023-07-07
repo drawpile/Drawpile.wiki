@@ -1,4 +1,4 @@
-## Translation Online
+# Translation Online
 Drawpile now has support for weblate, where translations can be done online and vastly improves ease of access to do translations if you'd like to contribute!
 
 ### **Main Page**
@@ -14,7 +14,7 @@ https://hosted.weblate.org/projects/drawpile/libclient/
 
 ***
 
-This is a guide to adding or updating translations for Drawpile.
+# This is a guide to adding or updating translations for Drawpile.
 
 Drawpile loads the translation for the current preferred language of the operating system, or the language selected from the settings dialog. If no translations for the selected language are available, the default English text will be used.
 
